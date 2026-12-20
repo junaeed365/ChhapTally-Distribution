@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Run a custom garment order from Excel through customer approval, DTF print sheets, packing, payment and delivery. Works offline on Windows and Android."
+    />
+    <title>ChhapTally · Custom garment orders from list to delivery</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="wordmark" href="./"><img src="mark.svg" alt="" />ChhapTally</a>
+      <div>
+        <a class="hide" href="#workflow">Workflow</a><a class="hide" href="#checker">Print check</a
+        ><a class="hide" href="#downloads">Downloads</a
+        ><a class="button ink" href="studio.html">Open studio ↗</a>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="label"><i></i> CUSTOM GARMENT STUDIO &nbsp; / &nbsp; RC.3</div>
+          <h1>One order.<br />Every shirt<br /><em>different.</em></h1>
+          <p>
+            Turn a team list into customer proofs, print sheets and labelled packages. Track every
+            garment and every payment through delivery.
+          </p>
+          <div class="cta">
+            <a class="button purple" href="studio.html">Try a sample order ↗</a
+            ><a href="#downloads" class="button">Download ↓</a>
+          </div>
+          <small>No account required · Works offline after download</small>
+        </div>
+        <div class="showcase">
+          <div class="rail">
+            <div><small>ORDER PREVIEW</small><strong>Dhaka Trail Club</strong></div>
+            <span>3 examples</span>
+          </div>
+          <div class="product" id="product"></div>
+          <div class="itembar" aria-live="polite">
+            <strong id="garment"></strong>
+            <div id="positions"></div>
+          </div>
+          <div id="pickers" aria-label="Switch garment examples">
+            <button data-choice="0" aria-pressed="true"><i></i>Nadia</button>
+            <button data-choice="1" aria-pressed="false"><i></i>Sami</button>
+            <button data-choice="2" aria-pressed="false"><i></i>Anika</button>
+          </div>
+        </div>
+      </section>
+      <section id="workflow">
+        <div class="label">01 &nbsp;/&nbsp; SHOP WORKFLOW</div>
+        <h2>From order list to handover.</h2>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3>Bring the list</h3>
+            <p>
+              Enter a garment, copy a group or load Excel. Set a different size, colour, style and
+              print area for each item. Turn names and numbers into artwork.
+            </p>
+            <a class="sample-link" href="Team-24.xlsx" download>Try a 24-player workbook ↓</a>
+          </article>
+          <article>
+            <b>02</b>
+            <h3>Agree on the proof</h3>
+            <p>
+              Check the count against the original request. Set prices in taka, share a PDF in the
+              customer’s chat and record the reply against the right revision.
+            </p>
+            <a class="sample-link" href="Sample-Proof.pdf">See a customer proof ↗</a>
+          </article>
+          <article>
+            <b>03</b>
+            <h3>Make and deliver</h3>
+            <p>
+              Match transfers to garments, reprint a damaged piece and check each bag. Record
+              deposits, refunds, split parcels and collection before closing.
+            </p>
+            <a class="sample-link" href="android.png">See the Android app ↗</a>
+          </article>
+        </div>
+        <img
+          class="screen"
+          src="studio.png"
+          loading="lazy"
+          alt="Order overview with a separate list of print areas for each wearer, garment counts and prices"
+        />
+      </section>
+      <section id="checker" class="hero">
+        <div class="intro">
+          <div class="label">02 &nbsp;/&nbsp; INTERACTIVE PRINT CHECK</div>
+          <h2>13 ordered.<br />13 placed.<br /><em>3 mistakes.</em></h2>
+          <p>
+            The total looks right. One logo is the wrong size, one flower is extra and one pair of
+            wings is missing. Try fixing the sample sheet.
+          </p>
+          <a class="sample-link" href="studio.html?film">Open transfer-only mode ↗</a>
+        </div>
+        <div class="canvas">
+          <div class="plate">
+            <div id="sheet" aria-label="Sample order on a transfer sheet"></div>
+          </div>
+          <div class="inspector">
+            <strong>Print check</strong><span class="live">● Live</span>
+            <div id="results" aria-live="polite"></div>
+            <button class="button purple" id="repair">Fix sample order</button>
+          </div>
+        </div>
+      </section>
+      <section id="downloads">
+        <div class="label">03 &nbsp;/&nbsp; DOWNLOADS</div>
+        <h2>Run it in your shop.</h2>
+        <p>
+          Release candidate 1.0.0-rc.3 · Free for personal and internal business use under the
+          <a href="terms.txt">license</a>. <a href="QUICKSTART-BN.md" download lang="bn">বাংলা নির্দেশিকা ↓</a>
+        </p>
+        <div class="cards">
+          <a download href="files/ChhapTally-v1.0.0-rc.3.exe"
+            ><b>Windows ↓</b><span>Rust · 64-bit EXE</span
+            ><small>Unsigned preview · WebView2 required</small></a
+          >
+          <a download href="files/ChhapTally-v1.0.0-rc.3.apk"
+            ><b>Android ↓</b><span>Kotlin · APK</span
+            ><small>Test signature · Android 8+ with current WebView</small></a
+          >
+          <a download="ChhapTally.html" href="studio.html"
+            ><b>Offline browser ↓</b><span>Kotlin/JS · HTML</span
+            ><small>Save locally or open the online studio</small></a
+          >
+        </div>
+        <p class="fine">
+          Verify files against <a href="files/SHA256SUMS">SHA-256 checksums</a>. Windows and Android
+          store orders locally. Move orders with a job backup, and keep one active copy. Payments,
+          customer replies and courier updates are recorded manually. Check a physical sample before
+          production. ChhapTally checks placement data and linked artwork. It cannot identify logos
+          in a flattened PDF or control your printer.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <strong>© 2026 Junaeed Ahmed</strong
+      ><a href="mailto:junaeed365@gmail.com">junaeed365@gmail.com</a>
+    </footer>
+    <script src="art.js"></script>
+    <script src="showcase.js"></script>
+    <script>
+      const order = demo(),
+        sheet = document.getElementById('sheet'),
+        repair = document.getElementById('repair')
+      let solved = false
+      function preview() {
+        const copies = order.items.map((p) => ({ ...p }))
+        if (solved) {
+          Object.assign(copies[1], { x: 153, y: 8, w: 139, h: 64 })
+          copies.splice(8, 1)
+          copies.push({ ...copies.at(-1), x: 201 })
+        }
+        sheet.replaceChildren()
+        for (const p of copies) {
+          const el = document.createElement('img')
+          const src = order.order.find((a) => a.sku === p.sku).src
+          el.src = samples[src.slice(7)]
+          el.alt = p.sku
+          Object.assign(el.style, {
+            left: (p.x / order.w) * 100 + '%',
+            top: (p.y / order.h) * 100 + '%',
+            width: (p.w / order.w) * 100 + '%',
+            height: (p.h / order.h) * 100 + '%',
+          })
+          if (!solved && [2, 9].includes(p.id)) el.className = 'bad'
+          sheet.append(el)
+        }
+        document.getElementById('results').innerHTML = solved
+          ? '<div class="pass">✓ All 13 copies match</div><p>Two racing logos at the correct size, three flowers and three pairs of wings.</p>'
+          : '<div class="issue">Wrong size<small>Apex Racing · 121 × 56 mm</small></div><div class="issue">1 extra copy<small>Happy Bloom · 4 of 3</small></div><div class="issue">1 missing copy<small>Flash Wings · 2 of 3</small></div>'
+        repair.textContent = solved ? 'Reset sample' : 'Fix sample order'
+      }
+      repair.onclick = () => {
+        solved = !solved
+        preview()
+      }
+      preview()
+    </script>
+  </body>
+</html>

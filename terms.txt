@@ -1,0 +1,80 @@
+ChhapTally Personal and Internal Business Use License 1.0
+
+Copyright © 2026 Junaeed Ahmed
+Contact junaeed365@gmail.com
+All rights reserved except for the permissions expressly granted below.
+
+1. What this covers
+
+Junaeed Ahmed is the project owner and the licensor of the rights he
+controls in ChhapTally. This license covers the original application,
+source code, interface, documentation and bundled demonstration artwork.
+Separately licensed components remain under their own terms. The licensing
+folder lists these components.
+
+2. Use for your own work
+
+During the free availability period described below, the owner grants
+each user a free, nonexclusive, nontransferable license to install and
+run unmodified copies on devices they control for their own personal,
+educational, professional or internal business work. Students, freelancers,
+print shops, other businesses and their staff may use all app features.
+You may make reasonable private backups and build an unmodified copy
+from the official source solely for these uses.
+
+You may charge customers for print jobs, deliver their files, sell printed
+goods and use reports produced from your own or authorized inputs. The owner
+claims no rights in those inputs or resulting work. You must hold the
+necessary rights to your artwork. Bundled examples are for testing and
+demonstrating the app only. They are not licensed for sale as merchandise.
+
+3. No product or source reuse
+
+You may not sell, resell, rent, sublicense, distribute, publish, rebrand,
+white-label, modify, translate into another implementation by copying,
+or commercialize the app or its protected parts. You may not use it as
+a product, add-on, component, template, API, hosted service or feature of
+another product or service. Do not provide third parties with app access
+as part of a commercial offering. A shop running the app internally to
+fulfil a customer's print order is allowed.
+
+You may inspect the source. You may not copy or adapt original code,
+interface assets, documentation or other protected expression into
+another project, claim it as your own, remove ownership notices or imply
+endorsement. Share the official repository link instead of redistributing
+copies. Contact the owner for separate written permission.
+
+4. Free availability and future releases
+
+The free period for a version lasts while Junaeed Ahmed intentionally
+offers that version free under this license on his official public GitHub
+repository. It ends when he withdraws that version, deliberately makes
+the repository private or announces the end of free use for that version
+in the official repository or release notice. A temporary outage does
+not end the period. A third-party mirror or fork cannot extend it.
+Check the official release notice before continuing to use the software.
+
+The owner reserves the exclusive right, to the extent of his rights, to
+offer commercial versions and different licenses. Publishing a paid
+version alone does not withdraw an earlier free version. After the free
+period ends, stop using and remove copies unless separately authorized.
+This does not affect past permitted use, existing output files or rights
+that cannot lawfully be withdrawn.
+
+5. Limits of these terms
+
+These terms do not override applicable law, mandatory exceptions, rights
+granted under GitHub's applicable terms for public repositories, or the
+licenses of third-party components. No exclusive right over abstract
+ideas, general methods or independent work is asserted.
+
+6. Warranty and liability
+
+To the maximum extent permitted by law the software is provided as is,
+without warranties. The user must verify artwork identity, quantity,
+scale, print settings and physical test output before production. To the
+extent permitted by law, the owner is not liable for losses from use,
+including wasted film, misprints, lost data or interrupted business.
+
+Any use outside these terms requires prior written permission from
+Junaeed Ahmed at junaeed365@gmail.com.

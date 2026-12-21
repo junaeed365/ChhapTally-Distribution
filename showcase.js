@@ -1,3 +1,13 @@
+// Reuse the print frames from the editor for the additional garment examples.
+const fmt = (v) => +v.toFixed(2)
+const esc = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+const line = (sku) => ({
+  src: 'sample:' + sku,
+  w: sku === 'orbit' ? 117 : 75,
+  h: sku === 'orbit' ? 53 : 75,
+})
+const url = (a) => samples[a.src.slice(7)]
 const looks = [
   {
     title: 'Jersey · Navy · M',
@@ -26,8 +36,39 @@ const looks = [
     trim: '#51358b',
     logo: 'bloom',
   },
+  {
+    title: 'Panjabi · Teal · L',
+    style: 'Panjabi',
+    color: 'Teal',
+    areas: 'Left chest   /   Nape',
+    prints: [
+      { position: 'Left chest', sku: 'ridge' },
+      { position: 'Nape', sku: 'orbit' },
+    ],
+  },
+  {
+    title: 'Joggers · Black · XL',
+    style: 'Joggers',
+    color: 'Black',
+    areas: 'Right leg   /   Left back leg',
+    prints: [
+      { position: 'Right leg', sku: 'bloom' },
+      { position: 'Left back leg', sku: 'ridge' },
+    ],
+  },
+  {
+    title: 'Dress · Maroon · M',
+    style: 'Dress',
+    color: 'Maroon',
+    areas: 'Front   /   Back',
+    prints: [
+      { position: 'Front', sku: 'bloom' },
+      { position: 'Back', sku: 'orbit' },
+    ],
+  },
 ]
 function garmentArt(index, back) {
+  if (looks[index].prints) return sketch(looks[index], back)
   const { title, base, light, deep, trim, logo } = looks[index]
   const jersey = index === 0,
     polo = index === 1,

@@ -1,4 +1,14 @@
-# Verification record · 1.0.0-rc.3 · 20 December 2026
+# Verification record · 1.0.0-rc.5 · 21 December 2026
+
+## Current candidate
+
+- Installed the previous APK on an Android 14 emulator, upgraded in place to version code 5 and checked the visible studio. Moved the sample logo by touch and resized it with the corner handle. Opened the garment gallery, closed it and changed to the left sleeve. An earlier rendering run crashed the emulator host on the gallery. The final build uses lighter thumbnails and fewer graphics effects. The same sequence then completed. The APK passed Android signature verification with the preview key.
+- Cross-compiled Windows x64. Under Wine the EXE accepted a valid two-garment job with three transfers and no issues. Its deliberately incorrect sample produced the expected exit status of 2. The UI extracted from the EXE matched the desktop build byte for byte. The APK’s embedded studio matched the Kotlin/JS build.
+- Ran tests/studio.cjs in Chromium on the extracted mobile and desktop editions. Checked all 30 choices, independent sleeves, touch cancellation, movement, resizing, zoom, panning, undo and redo, placing a sponsor across a team, importing art, generating a number, switching to trousers, custom dimensions, collision checks and binding changed offsets to the proof and work records. Checked widths from 320 to 1440 pixels.
+- Repeated the 250 layout cases, 301 cross-engine comparisons, long film test, 24-player workflow, split shipments, revisions, reprints, settlement and cross-platform handoff. Generated an A4 proof with multiple styles and placement data. The release includes the sample under docs/Sample-Proof.pdf.
+- Before using this release for a paid run, check a physical handset, Windows WebView2, the actual blank, output dimensions, ink and colour. Verification here uses test orders. A native Windows desktop session, physical print and live shop trial remain outstanding.
+
+## Earlier verification · 1.0.0-rc.3 · 20 December 2026
 
 The tests used synthetic orders. Results describe this build and its tested environments.
 
@@ -18,3 +28,10 @@ The tests used synthetic orders. Results describe this build and its tested envi
 ## Remaining field checks
 
 No physical Windows GUI, handset, printer, RIP, courier account or shop pilot was tested. Verify colour, white ink, placement, true dimensions, mirroring, device memory and file handling on the production equipment. Keep the original buyer instructions and approval reply. Observe operators on real work before relying on the app as the sole order record. The EXE is unsigned and the APK is preview-signed.
+
+## RC.4
+Both studio builds passed mixed English and Bangla team intake, malformed line rejection and the prior entry, team, workflow and handoff suites. The APK signature verified. Native sharing needs handset testing. See FIELD.md.
+
+## RC.6 · 21 December 2026
+
+Android 14 emulator with two cores, 2560 MB configured RAM and 720 × 1440 display. Sent synthetic mixed Bangla and English text via ACTION_SEND. An instrumented APK ran tests/shopchat.cjs through the WebView with the same embedded studio as the release APK. Three pieces at ৳500 plus ৳80 delivery. Checked quantity, transaction duplication, approval, five production stages, split parcel allocation, return, redelivery, settlement and saved closure at ৳1,580. Test actions simulate operator input. No live WhatsApp account, money, courier API, physical handset or press was used.

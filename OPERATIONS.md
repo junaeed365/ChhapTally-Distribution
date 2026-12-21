@@ -12,9 +12,19 @@ Use **Add items** for one garment or several identical pieces. Duplicate a garme
 
 Name and number identify the item. Select **Name only**, **Number only** or **Name + number** in the desired area to render actual lettering. Check the ink against the fabric. For a shared logo, reuse its design name, attach the image once under **Proof & price**, and set its width. All its copies share dimensions. A smaller logo needs its own name. Choose **Enter size in inches** to convert to millimetres. An area note specifies the position on the garment. Sheet coordinates locate a transfer on film.
 
+## Design and measure a garment
+
+1. Choose **Design** or tap a garment picture. Use the wearer selector or the arrows to switch pieces. The style name on the canvas opens the gallery. A free-text style without a match uses a flat panel. Changing the underlying shape clears its previous measurements and manual offsets, so review the areas and labels again.
+2. Pick the front, back, sleeve, cuff, hood or leg. Left and right are the wearer's sides. Turn to the shoulder or leg you mean before loading a logo. Use **Custom** for another flat surface and give each print a distinct position label.
+3. Measure a rectangle clear of seams, folds, zips, collars and pockets. **Set area** accepts millimetres or converted inches. Specify how to find that rectangle on the item, for example “top edge 60 mm below collar”. Apply it to matching sizes only after checking the blanks. The sketches show typical proportions. They do not define physical dimensions.
+4. Select **Add print**. Import a PNG or JPG, reuse a logo, or create lettering from the person's order details. A logo placed over existing art may need moving. Use the print buttons below the canvas to select covered prints. Drag the image to move it or pull the round corner to resize it proportionally. Tap **Flat view** for more room. Use the hand tool to pan when zoomed, then tap it again to edit.
+5. **Set** applies width and offsets measured from the top left of this print rectangle. **Fit print** respects usable film and panel size. A new size can change the sheet arrangement. Check the film after edits. **Apply to team** targets matching styles. It can add an absent logo when marked “Add”. Existing prints keep their own artwork. Select the width option only if the positions need a common width. Group edits stop if a target panel cannot fit the result.
+6. Compare the location label, operator note and physical measurements with the blank. Resolve collisions on edited panels before approval. An untouched order can use written instructions without a measured diagram. The engine cannot detect wrong artwork content, a misleading label or an inaccurate real-world measurement. Verify the buyer proof and press a sample. The work card and cut list carry the offsets. The cut list distinguishes garment offsets from coordinates on the transfer film.
+7. Keep the full job JSON for migration. A roster spreadsheet alone does not store the panel geometry, artwork, payments or approval. Edit in the current studio on both devices. Reopen an approved order through **Proof → Revise** before changing print dimensions.
+
 ## Import from a table
 
-Open **Excel or paste**. Review before appending, especially if the order already contains items. The example workbook has 24 rows. Create a fresh order for 24 with Front + Back, import the workbook and link a permitted crest image once. Use **Template** for the full column set. Replace the example rows.
+Open **Chat or Excel**. Review before appending, especially if the order already contains items. The example workbook has 24 rows. Create a fresh order for 24 with Front + Back, import the workbook and link a permitted crest image once. Use **Template** for the full column set. Replace the example rows.
 
 - Use a single-sheet XLSX up to 5 MB with plain values, or paste TSV, CSV, a Markdown table or a JSON array of row objects. Keep one header row. Save shirt numbers as text to retain leading zeroes. Spreadsheet formulas, macros and display formats are outside the importer. Paste visible values for other workbook formats.
 - Include size, style, color and at least one design. Name, number, qty, unit price in the unit column, notes and exception are optional. Quantity defaults to one. Repeated names and numbers can be intentional, so check them yourself.
@@ -83,3 +93,9 @@ Use **Saved jobs** in the job menu to save named, dated snapshots alongside the 
 **Film & cost** uses your BDT price per linear metre and additional job costs. It compares full lengths with lengths trimmed after the lowest copy plus the bottom safe margin. Box area measures rectangles and cannot estimate ink coverage. Estimates exclude any expenses you have not entered. Allow for your specific printer's leader and trailer.
 
 **Export → All sheets & reports** creates one ZIP of PNGs, print instructions, the check report and two placement/order CSVs. Empty sheets are skipped. It does not include the editable project. Select Trim unused film only for roll output. The width stays fixed. Double-check each sheet's height at actual size in the RIP. Export separately if the compressed PNG set reaches 115 MB on Android or 480 MB elsewhere, or if memory runs low.
+
+## Chat and COD
+
+Share plain text or paste one person per line. Use Name, Number, Size in that order. Remove timestamps, totals and side instructions. Mixed styles can use Excel. Drafts stay on this device until accepted or discarded. Confirm the list before creating a job. Never enter payment PINs.
+
+Enter a separate collection for each courier parcel. Zero means no collection. Match the courier slip and tracking reference to the merchant panel. Confirm any adjustment with the carrier first. Returns free the pending amount. Delivery alone does not settle the invoice. Verify the gross payout against the merchant statement before marking it received. Fees and partial remittances require separate reconciliation.

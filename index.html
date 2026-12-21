@@ -23,14 +23,14 @@
     <main>
       <section class="hero">
         <div class="intro">
-          <div class="label"><i></i> CUSTOM GARMENT STUDIO &nbsp; / &nbsp; RC.3</div>
-          <h1>One order.<br />Every shirt<br /><em>different.</em></h1>
+          <div class="label"><i></i> CUSTOM GARMENT STUDIO &nbsp; / &nbsp; RC.6</div>
+          <h1>One order.<br />Many styles.<br /><em>Every print.</em></h1>
           <p>
-            Turn a team list into customer proofs, print sheets and labelled packages. Track every
-            garment and every payment through delivery.
+            Share text from WhatsApp on Android or paste a team list. Track each parcel and its COD payout. Place artwork on sleeves, legs
+            and more. Check every transfer, payment and parcel from your phone.
           </p>
           <div class="cta">
-            <a class="button purple" href="studio.html">Try a sample order ↗</a
+            <a class="button purple" href="studio.html?design">Try the design studio ↗</a
             ><a href="#downloads" class="button">Download ↓</a>
           </div>
           <small>No account required · Works offline after download</small>
@@ -38,7 +38,7 @@
         <div class="showcase">
           <div class="rail">
             <div><small>ORDER PREVIEW</small><strong>Dhaka Trail Club</strong></div>
-            <span>3 examples</span>
+            <span>6 examples</span>
           </div>
           <div class="product" id="product"></div>
           <div class="itembar" aria-live="polite">
@@ -46,22 +46,25 @@
             <div id="positions"></div>
           </div>
           <div id="pickers" aria-label="Switch garment examples">
-            <button data-choice="0" aria-pressed="true"><i></i>Nadia</button>
-            <button data-choice="1" aria-pressed="false"><i></i>Sami</button>
-            <button data-choice="2" aria-pressed="false"><i></i>Anika</button>
+            <button data-choice="0" aria-pressed="true"><i></i>Jersey</button>
+            <button data-choice="1" aria-pressed="false"><i></i>Polo</button>
+            <button data-choice="2" aria-pressed="false"><i></i>Hoodie</button>
+            <button data-choice="3" aria-pressed="false"><i></i>Panjabi</button>
+            <button data-choice="4" aria-pressed="false"><i></i>Joggers</button>
+            <button data-choice="5" aria-pressed="false"><i></i>Dress</button>
           </div>
         </div>
       </section>
       <section id="workflow">
         <div class="label">01 &nbsp;/&nbsp; SHOP WORKFLOW</div>
-        <h2>From order list to handover.</h2>
+        <h2>From measurements to handover.</h2>
         <div class="steps">
           <article>
             <b>01</b>
             <h3>Bring the list</h3>
             <p>
-              Enter a garment, copy a group or load Excel. Set a different size, colour, style and
-              print area for each item. Turn names and numbers into artwork.
+              Paste a team list or load Excel. Choose from 29 garment and accessory presets or set a
+              custom panel. Keep each name and number linked to the right piece.
             </p>
             <a class="sample-link" href="Team-24.xlsx" download>Try a 24-player workbook ↓</a>
           </article>
@@ -69,8 +72,8 @@
             <b>02</b>
             <h3>Agree on the proof</h3>
             <p>
-              Check the count against the original request. Set prices in taka, share a PDF in the
-              customer’s chat and record the reply against the right revision.
+              Measure a blank. Drag a logo or enter millimetres. Apply it to the team, set prices in
+              taka and share a proof with the buyer. Record the reply against that revision.
             </p>
             <a class="sample-link" href="Sample-Proof.pdf">See a customer proof ↗</a>
           </article>
@@ -88,7 +91,7 @@
           class="screen"
           src="studio.png"
           loading="lazy"
-          alt="Order overview with a separate list of print areas for each wearer, garment counts and prices"
+          alt="ChhapTally design studio showing both sleeves, a draggable logo and measured print controls"
         />
       </section>
       <section id="checker" class="hero">
@@ -116,15 +119,16 @@
         <div class="label">03 &nbsp;/&nbsp; DOWNLOADS</div>
         <h2>Run it in your shop.</h2>
         <p>
-          Release candidate 1.0.0-rc.3 · Free for personal and internal business use under the
-          <a href="terms.txt">license</a>. <a href="QUICKSTART-BN.md" download lang="bn">বাংলা নির্দেশিকা ↓</a>
+          Release candidate 1.0.0-rc.6 · Free for personal and internal business use under the
+          <a href="terms.txt">license</a>.
+          <a href="QUICKSTART-BN.md" download lang="bn">বাংলা নির্দেশিকা ↓</a>
         </p>
         <div class="cards">
-          <a download href="files/ChhapTally-v1.0.0-rc.3.exe"
+          <a download href="files/ChhapTally-v1.0.0-rc.6.exe"
             ><b>Windows ↓</b><span>Rust · 64-bit EXE</span
             ><small>Unsigned preview · WebView2 required</small></a
           >
-          <a download href="files/ChhapTally-v1.0.0-rc.3.apk"
+          <a download href="files/ChhapTally-v1.0.0-rc.6.apk"
             ><b>Android ↓</b><span>Kotlin · APK</span
             ><small>Test signature · Android 8+ with current WebView</small></a
           >
@@ -147,6 +151,7 @@
       ><a href="mailto:junaeed365@gmail.com">junaeed365@gmail.com</a>
     </footer>
     <script src="art.js"></script>
+    <script src="garments.js"></script>
     <script src="showcase.js"></script>
     <script>
       const order = demo(),

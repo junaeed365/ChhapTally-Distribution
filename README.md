@@ -3,8 +3,8 @@
 Public website and downloads for ChhapTally.
 
 - Website: <https://junaeed365.github.io/ChhapTally-Distribution/>
-- [Windows x64](files/ChhapTally-v1.0.0-rc.3.exe)
-- [Android APK](files/ChhapTally-v1.0.0-rc.3.apk)
+- [Windows x64](files/ChhapTally-v1.0.0-rc.6.exe)
+- [Android APK](files/ChhapTally-v1.0.0-rc.6.apk)
 - [Offline browser studio](studio.html)
 - [SHA-256 checksums](files/SHA256SUMS)
 

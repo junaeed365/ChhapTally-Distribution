@@ -577,3 +577,25 @@ footer {
     font-size: 16px;
   }
 }
+
+#pickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#pickers button {
+  padding: 10px 2px;
+}
+#pickers button:nth-child(4) i {
+  background: #147a78;
+}
+#pickers button:nth-child(5) i {
+  background: #252736;
+}
+#pickers button:nth-child(6) i {
+  background: #913b51;
+}
+@media (max-width: 370px) {
+  #pickers button i {
+    display: none;
+  }
+}

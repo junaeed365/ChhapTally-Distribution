@@ -370,16 +370,6 @@ aside {
   z-index: 2;
   background: #6f59f528;
 }
-.art.selected:after {
-  position: absolute;
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: white;
-  border: 1.5px solid #866aff;
-  bottom: -4px;
-  right: -4px;
-}
 .art.grab {
   cursor: grabbing;
 }
@@ -760,7 +750,6 @@ dialog {
 }
 dialog::backdrop {
   background: #14162968;
-  backdrop-filter: blur(3px);
 }
 dialog .dh {
   position: sticky;
@@ -2005,6 +1994,643 @@ dialog .notice {
     padding: 2px 4px;
   }
 }
+.studio {
+  max-width: 1380px;
+  padding: 20px clamp(14px, 3vw, 46px) 48px;
+  margin: auto;
+}
+.studioTop,
+.chooseRow,
+.toolRow,
+.faceBar,
+.align,
+.layerTabs,
+.activePrint,
+.blankInfo,
+.canvasTools,
+.boardHelp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.studioTop,
+.boardHelp {
+  justify-content: space-between;
+}
+.studioTop {
+  margin-bottom: 18px;
+}
+#desk .studio h1 {
+  font-size: 25px;
+  margin: 0;
+  letter-spacing: -1px;
+}
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(332px, 354px);
+  gap: 22px;
+  align-items: start;
+}
+.chooseRow {
+  border: 1px solid #dfe3ec;
+  border-radius: 12px;
+  background: #fff;
+  padding: 2px;
+  gap: 2px;
+}
+.chooseRow select {
+  width: clamp(165px, 24vw, 340px);
+  border: none;
+  background-color: white;
+  min-height: 34px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+.canvasCol,
+.controls,
+.layerRow {
+  min-width: 0;
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.faceBar,
+.layerTabs {
+  overflow: auto;
+  position: relative;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+.faceBar {
+  padding-bottom: 10px;
+}
+.faceBar button,
+.layerTabs button {
+  flex: none;
+  font-size: 12px;
+  padding: 0 13px;
+  min-height: 36px;
+}
+.faceBar button {
+  border: 1px solid #dfe3ed;
+  background: #fff;
+}
+.faceBar button.activeFace {
+  background: #242943;
+  border-color: #242943;
+  color: white;
+}
+.faceBar b {
+  font-size: 10px;
+  background: #eae6ff;
+  color: #5b45bd;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+.activeFace b {
+  background: #ffffff30;
+  color: #fff;
+}
+.layerTabs {
+  flex: 1;
+  padding: 0;
+}
+.layerTabs button {
+  max-width: 240px;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.artboard {
+  position: relative;
+  height: clamp(386px, calc(100dvh - 300px), 740px);
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background-color: #e9edf5;
+  background-image: radial-gradient(#c5ccdd 0.85px, transparent 1px);
+  background-position: center;
+  background-size: 17px 17px;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #d9deec;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.camera {
+  width: min(96cqw, 93cqh);
+  height: min(96cqw, 93cqh);
+  position: relative;
+  transform-origin: center;
+}
+.camera > .shirt {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 13px #191f3c32);
+  pointer-events: none;
+}
+.panelBox {
+  position: absolute;
+  outline: 1px dashed #ffffffc9;
+  box-shadow: 0 0 0 2px #27305352;
+  background: #e7eaff08;
+  overflow: visible;
+}
+.panelBox.centred:after {
+  content: '';
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  left: 50%;
+  width: 1px;
+  background: #7effda;
+  pointer-events: none;
+  z-index: 6;
+}
+.transfer {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  outline: 1px solid #ffffff6b;
+  min-width: 3px;
+  min-height: 3px;
+}
+.transfer img {
+  position: absolute;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+}
+.transfer span {
+  position: absolute;
+  color: white;
+  max-width: 100%;
+  background: #20243796;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+.transfer.chosen {
+  z-index: 5;
+  outline: 2px solid #79ffd7;
+  background: #50f6d212;
+  box-shadow: 0 0 0 3px #1d293958;
+}
+.transfer.excess {
+  outline: 2px dashed #ff916e;
+}
+.transfer:active {
+  cursor: grabbing;
+}
+.grip {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  transform: translate(55%, 55%);
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  cursor: nwse-resize;
+  background: #6249ee;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px #14183352;
+  border-radius: 50%;
+  touch-action: none;
+  z-index: 9;
+}
+.grip:before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+.grip svg {
+  pointer-events: none;
+}
+.sheetGrip {
+  display: none;
+}
+.selected .sheetGrip {
+  display: grid;
+}
+.panning,
+.panning .transfer,
+.panning .art {
+  touch-action: none;
+  cursor: grab;
+}
+.panning .grip {
+  display: none;
+}
+.panning:active {
+  cursor: grabbing;
+}
+.canvasTools,
+.flatSwitch,
+.boardLabel,
+.miniBlank,
+#liveSize {
+  position: absolute;
+  background: #fffffff2;
+  box-shadow: 0 2px 8px #22284b13;
+  border-radius: 10px;
+}
+.canvasTools {
+  bottom: 13px;
+  left: 14px;
+  gap: 1px;
+  padding: 2px;
+}
+.canvasTools button {
+  padding: 0 6px;
+  font-size: 12px;
+  min-height: 34px;
+  min-width: 33px;
+}
+.canvasTools button[aria-pressed='true'],
+#panFilm[aria-pressed='true'] {
+  background: #e9e4ff;
+  color: #5138cf;
+}
+.flatSwitch {
+  right: 14px;
+  bottom: 13px;
+  font-size: 12px;
+}
+.boardLabel {
+  top: 14px;
+  left: 14px;
+  font-size: 11px;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+.miniBlank {
+  top: 12px;
+  right: 12px;
+  pointer-events: none;
+  padding: 5px;
+}
+#liveSize {
+  top: 12px;
+  color: #fff;
+  background: #212740;
+  font-size: 12px;
+  padding: 8px;
+  pointer-events: none;
+}
+#liveSize:empty {
+  display: none;
+}
+.boardHelp {
+  padding: 12px 2px;
+  font-size: 12px;
+  color: #555e79;
+}
+.controls > .block {
+  padding: 17px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.controls > .block > .between {
+  margin: 0;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.controls button {
+  font-size: 12px;
+  padding: 0 10px;
+}
+.controls p,
+.controls small,
+.controls label {
+  font-size: 12px;
+}
+.blankInfo .shirt,
+.activePrint img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 9px;
+}
+.activePrint img {
+  padding: 4px;
+  background: #303349;
+  object-fit: contain;
+}
+.activePrint b,
+.blankInfo strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.align button,
+.printTools .toolRow button {
+  flex: auto;
+}
+.coords {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 7px;
+  align-items: end;
+}
+.coords input {
+  padding: 0 6px;
+  min-height: 38px;
+  width: 100%;
+  margin-top: 4px;
+}
+.coords label {
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.coords input::-webkit-inner-spin-button {
+  display: none;
+}
+.coords button {
+  min-height: 38px;
+}
+.controls .check {
+  margin: 0;
+}
+.noLayer {
+  display: grid;
+  text-align: center;
+  gap: 13px;
+  padding: 16px;
+}
+.shapeGrid,
+.libraryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.shapeGrid button,
+.libraryGrid button {
+  flex-direction: column;
+  padding: 10px 3px;
+  font-size: 11px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.shapeGrid .shirt {
+  width: 62px;
+  height: 62px;
+}
+.libraryGrid img {
+  height: 52px;
+  width: 100%;
+  object-fit: contain;
+  background: #33364b;
+  border-radius: 7px;
+}
+#blankChoices summary {
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f3f1ff;
+  color: #573ed4;
+  border-radius: 9px;
+  margin: 8px 0;
+}
+.batchList {
+  max-height: 42vh;
+  overflow-y: auto;
+}
+@media (max-width: 910px) {
+  .studioGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .artboard {
+    height: clamp(330px, 51dvh, 530px);
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .layerRow {
+    grid-column: 1/-1;
+  }
+  #desk .studio h1 {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .studio {
+    padding: 10px 10px 48px;
+  }
+  .studioTop {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+  .chooseRow {
+    flex: 1;
+  }
+  .chooseRow select {
+    width: 0;
+    flex: 1;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+  .chooseRow button.icon,
+  .studioTop button.icon {
+    min-width: 32px;
+    width: 32px;
+    height: 36px;
+    min-height: 36px;
+  }
+  .studioTop .toolRow {
+    gap: 0;
+  }
+  .studioTop .primary {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .studioTop .primary svg {
+    display: none;
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .controls > .block {
+    padding: 13px;
+    gap: 11px;
+  }
+  .canvasTools {
+    left: 8px;
+    bottom: 8px;
+  }
+  .flatSwitch {
+    right: 8px;
+    bottom: 8px;
+  }
+  .boardLabel {
+    left: 8px;
+    top: 8px;
+    font-size: 10px;
+  }
+  .artboard {
+    height: clamp(285px, min(48dvh, 103vw), 470px);
+  }
+  .camera {
+    margin-top: -19px;
+    width: min(97cqw, 88cqh);
+    height: min(97cqw, 88cqh);
+  }
+  .faceBar {
+    gap: 6px;
+    padding-bottom: 7px;
+    scrollbar-width: none;
+  }
+  .faceBar button {
+    padding: 0 10px;
+    font-size: 11px;
+    min-height: 36px;
+    gap: 5px;
+  }
+  .boardHelp {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+  .boardHelp span + span {
+    font-size: 10px;
+    text-align: right;
+  }
+  .controls .toolRow,
+  .align {
+    gap: 5px;
+  }
+  .controls button {
+    padding: 0 8px;
+  }
+  .tools {
+    gap: 0;
+  }
+  .tools button.icon {
+    min-width: 29px;
+    width: 29px;
+  }
+}
+@media (max-width: 370px) {
+  .studioTop .primary {
+    font-size: 0;
+    gap: 0;
+  }
+  .studioTop .primary svg {
+    display: block;
+  }
+  .controls small,
+  .controls label,
+  .controls button {
+    font-size: 11px;
+  }
+  .boardHelp span + span {
+    max-width: 86px;
+  }
+  .tools button.icon {
+    width: 25px;
+    min-width: 25px;
+  }
+}
+
+.artboard button.boardLabel {
+  pointer-events: auto;
+  gap: 5px;
+  font-size: 12px;
+  max-width: 48%;
+  min-height: 34px;
+  overflow: hidden;
+}
+.artboard button.boardLabel svg {
+  order: 1;
+  width: 14px;
+  flex: none;
+}
+.artboard .partJump {
+  position: absolute;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+}
+.artboard .partJump:hover,
+.artboard .partJump:focus-visible {
+  outline: 1px dashed #94ffe0;
+  background: #aaffed22;
+}
+
+dialog .keepVisible {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  box-shadow: 0 -9px 14px #fff;
+  border-top: 1px solid #e6e7ef;
+  padding: 12px 0;
+}
+.boardLabel,
+.blankInfo {
+  overflow-wrap: anywhere;
+}
+#flowbar button {
+  min-width: 0;
+}
+
+@media (pointer: coarse) {
+  .camera > .shirt {
+    filter: none;
+  }
+}
+.chatStrip {
+  margin: 0 0 12px;
+}
+.chatStrip button {
+  min-height: 42px;
+}
+#chatStatus {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+#rawChat {
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (max-width: 670px) {
+  #desk .topline .tools2 button[data-act='wf-message'] {
+    display: inline-flex;
+    min-height: 36px;
+    min-width: 39px;
+    font-size: 11px;
+    gap: 0;
+    padding: 0 7px;
+    color: #5135c9;
+  }
+  #desk .topline .tools2 button[data-act='wf-message'] svg {
+    display: none;
+  }
+  #desk .topline .tools2 {
+    flex-wrap: wrap;
+  }
+  #desk .topline {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
 </style>
 </head>
 <body data-tab="sheet">
@@ -2028,6 +2654,7 @@ dialog .notice {
  <i class="sep"></i>
  <button class="plain" data-act="arrange" title="Lay out every ordered copy again"><i data-i="layout"></i>Auto arrange</button>
  <div class="grow"></div>
+ <button class="plain icon" title="Pan the sheet" id="panFilm" data-act="panFilm" data-i="hand"></button>
  <button class="plain icon" title="Zoom out" data-act="smaller" data-i="minus"></button>
  <button id="zoom" class="plain" data-act="fit" title="Fit sheet to window">Fit</button>
  <button class="plain icon" title="Zoom in" data-act="larger" data-i="plus"></button>
@@ -7742,8 +8369,8 @@ if (typeof String.prototype.startsWith === 'undefined') {
 'use strict';
 const release={
   "name": "ChhapTally",
-  "version": "1.0.0-rc.3",
-  "versionCode": 3,
+  "version": "1.0.0-rc.6",
+  "versionCode": 6,
   "applicationId": "com.junaeedahmed.chhaptally",
   "projectFormat": 2,
   "filmFormat": 1,
@@ -7861,6 +8488,7 @@ const $ = (id) => document.getElementById(id),
     ),
   fmt = (n) => +Number(n).toFixed(2)
 const paths = {
+  hand: 'M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-12 5l-5-7c-1-2 1-3 3-2l2 2Z',
   down: 'M6 9l6 6 6-6',
   left: 'M15 6l-6 6 6 6',
   right: 'M9 6l6 6-6 6',
@@ -8136,7 +8764,7 @@ function drawSheet() {
           style = rot
             ? 'width:' + (p.h / p.w) * 100 + '%;height:' + (p.w / p.h) * 100 + '%'
             : 'width:100%;height:100%'
-        return `<div role="button" tabindex="0" title="${esc(p.sku)} · ${dim(p)}" aria-label="${esc(p.sku)} copy ${p.id}" data-id="${p.id}" class="art ${mark ? 'flag' : ''} ${p.id === sel ? 'selected' : ''}" style="${box(p)}">${a?.src ? `<img draggable="false" src="${esc(url(a))}" alt="" style="${style};transform:rotate(${p.rot}deg)">` : '<span class="ell">' + esc(p.sku) + '</span>'}${mark ? '<span class="marker">!</span>' : ''}</div>`
+        return `<div role="button" tabindex="0" title="${esc(p.sku)} · ${dim(p)}" aria-label="${esc(p.sku)} copy ${p.id}" data-id="${p.id}" class="art ${mark ? 'flag' : ''} ${p.id === sel ? 'selected' : ''}" style="${box(p)}">${a?.src ? `<img draggable="false" src="${esc(url(a))}" alt="" style="${style};transform:rotate(${p.rot}deg)">` : '<span class="ell">' + esc(p.sku) + '</span>'}${mark ? '<span class="marker">!</span>' : ''}<i class="sheetGrip grip" title="Drag to resize">${icon('size', 14)}</i></div>`
       })
       .join('')
   if (!job.items.length)
@@ -9102,6 +9730,16 @@ const locations = [
   'Hood',
   'Pocket',
   'Hem',
+  'Left cuff',
+  'Right cuff',
+  'Left leg',
+  'Right leg',
+  'Left back leg',
+  'Right back leg',
+  'Waist',
+  'Left shoulder',
+  'Right shoulder',
+  'Custom',
 ]
 const phases = ['Waiting', 'Blank ready', 'Printed', 'Pressed', 'QC passed', 'Packed']
 const moves = ['Check blank', 'Mark printed', 'Mark pressed', 'Pass QC', 'Pack']
@@ -9289,7 +9927,7 @@ function demandFor(t) {
     for (const p of row.prints) count.set(p.sku, (count.get(p.sku) || 0) + 1)
   return count
 }
-function rebuild(n) {
+function syncDemand(n) {
   const demand = demandFor(n.ticket)
   n.order = Array.from(demand, ([sku, qty]) => ({
     ...(n.order.find((a) => a.sku === sku) || {
@@ -9303,6 +9941,9 @@ function rebuild(n) {
     }),
     qty,
   }))
+}
+function rebuild(n) {
+  syncDemand(n)
   n.items = []
   validate(n)
   const layout = Press.pack(n)
@@ -9407,6 +10048,7 @@ function validateTicket(j) {
         r.prints.length,
       'Check item pricing and print positions.',
     )
+    validateGeometry(r)
     const spots = new Set()
     for (const p of r.prints) {
       need(
@@ -9461,7 +10103,9 @@ function validateTicket(j) {
   const sent = new Set()
   for (const s of t.shipments) {
     need(
-      stamp(s.time) &&
+      (s.cod === undefined || amount(s.cod)) &&
+        (s.settled === undefined || typeof s.settled === 'boolean') &&
+        stamp(s.time) &&
         clean(s.via) &&
         clean(s.ref) &&
         clean(s.receiver) &&
@@ -9489,6 +10133,10 @@ function validateTicket(j) {
         t.approval.digest &&
         fingerprint(t.approval.digest)),
     'Check the proof approval record.',
+  )
+  need(
+    codPending(t) <= Math.max(0, balance(t).due),
+    'Active parcel collections exceed the outstanding balance.',
   )
   need(!t.rows.some((r) => r.stage > 0) || t.approval, 'Production requires an approved proof.')
   need(
@@ -9533,7 +10181,8 @@ function proofData(j) {
       r.memo,
       r.unit,
       r.exception,
-      r.prints.map((p) => [p.position, p.sku, p.note]),
+      r.prints.map((p) => [p.position, p.sku, p.note, ...(p.pose ? [p.pose] : [])]),
+      ...(r.panels ? [r.panels] : []),
     ]),
     j.order.map((a) => [a.sku, a.w, a.h, a.qty, a.hash || a.src.slice(0, 32)]),
   ])
@@ -9628,6 +10277,8 @@ function printBlock() {
     )
   if (g.incomplete.length) return 'Check missing positions on ' + g.incomplete.length + ' item(s).'
   if (!g.match) return 'Check the transfer quantities against the garment list.'
+  const problem = checkPlacements(t)
+  if (problem) return problem
   if (!t.approval) return 'Record customer approval in Proof before printing.'
   return ''
 }
@@ -9635,6 +10286,8 @@ function proofBlock() {
   const t = ticket(),
     g = report.garments
   if (!g.complete) return printBlock()
+  const problem = checkPlacements(t)
+  if (problem) return problem
   if (report.errors) return 'Resolve the sheet or missing artwork issues first.'
   if (balance(t).total < 0) return 'The discount exceeds the order value.'
   if (t.method !== 'Pickup' && (!t.contact || !t.address))
@@ -9666,8 +10319,17 @@ function itemSpec(n, r) {
     r.memo,
     r.prints.map((p) => {
       const a = n.order.find((a) => a.sku === p.sku)
-      return [p.position, p.sku, p.note, a.w, a.h, a.hash || a.src.slice(0, 32)]
+      return [
+        p.position,
+        p.sku,
+        p.note,
+        a.w,
+        a.h,
+        a.hash || a.src.slice(0, 32),
+        ...(p.pose ? [p.pose] : []),
+      ]
     }),
+    ...(r.panels ? [r.panels] : []),
   ])
 }
 function restoreWork(n) {
@@ -10077,6 +10739,7 @@ function importDialog(raw = '') {
         b('wf-openlist', 'Open XLSX / CSV', 'folder'),
         b('wf-template', 'Template', 'download'),
       ) +
+      b('wf-team', 'Paste names, numbers and sizes', 'stack', 'wide lite') +
       '<label>Paste table or JSON<textarea id="roster" rows="6" placeholder="Include the column names">' +
       esc(raw) +
       '</textarea></label>' +
@@ -10098,13 +10761,16 @@ function copyDialog(title, text) {
     '<textarea id="copyArea" readonly rows="9">' +
       esc(text) +
       '</textarea><p>Copy this text manually if the device blocks clipboard access. Remove private details before using an external service.</p>' +
+      (title === 'Customer message' ? fbtn('bangla', 'বাংলায় মেসেজ', 'file', 'wide lite') : '') +
+      (nativeBridge?.shareText ? b('wf-shareText', 'Share via phone', 'up', 'wide lite') : '') +
       b('wf-copytext', 'Copy text', 'duplicate', 'wide primary'),
   )
   $('copyArea').select()
 }
-function previewIntake(rows) {
+function previewIntake(rows, fresh = null) {
+  stagedChat = fresh
   const list = parseRows(rows),
-    n = clone(),
+    n = fresh ? structuredClone(fresh) : clone(),
     t = n.ticket
   for (const r of list) {
     r.id = t.next++
@@ -10116,11 +10782,14 @@ function previewIntake(rows) {
   const duplicate = list.filter(
     (r, i) =>
       r.number &&
-      t.rows.slice(0, t.rows.length - list.length + i).some((x) => x.number === r.number),
+      t.rows
+        .slice(0, t.rows.length - list.length + i)
+        .some((x) => latinDigits(x.number) === latinDigits(r.number)),
   ).length
   modal(
     'Review ' + list.length + ' items',
-    '<p>After adding these rows, you will have <b>' +
+    (fresh ? reviewHeader(fresh) : '') +
+      '<p>After adding these rows, you will have <b>' +
       t.rows.length +
       ' of ' +
       t.expected +
@@ -10153,7 +10822,7 @@ function previewIntake(rows) {
       actions(
         'Add ' + list.length + ' items',
         'wf-accept',
-        b('wf-backlist', 'Edit list', '', 'plain'),
+        b(fresh ? 'wf-chat' : 'wf-backlist', 'Edit list', '', 'plain'),
       ),
   )
   d.classList.add('roomy')
@@ -10227,9 +10896,10 @@ async function lettering(name, num, w, ink) {
   return { ...art, w, h: fmt((w * art.ph) / art.pw) }
 }
 async function applyIntake(button) {
-  const n = clone(),
+  const n = stagedChat ? structuredClone(stagedChat) : clone(),
     t = n.ticket
   const list = structuredClone(stagedOrder)
+  let bytes = n.order.reduce((sum, a) => sum + a.src.length, 0)
   for (const r of list) {
     r.id = t.next++
     button.textContent = 'Preparing ' + tag(r)
@@ -10244,13 +10914,25 @@ async function applyIntake(button) {
       const sku = 'Text ' + r.id + ' ' + p.position
       need(!n.order.some((a) => a.sku === sku), 'Choose a different name for ' + sku)
       const art = await lettering(name, num, number('typeWidth'), $('typeColor').value)
+      bytes += art.src.length
+      need(
+        bytes <= MAXDATA && n.order.length < 100,
+        'This run is too large. Reduce lettering width or split the list. Your existing order is unchanged.',
+      )
       n.order.push({ ...art, sku, qty: 1, textMode: style, ink: value('typeColor') })
+      await new Promise((resolve) => setTimeout(resolve, 0))
       p.sku = sku
     }
     t.rows.push(r)
   }
   record(t, 'Imported ' + list.length + ' garments')
   rebuild(n)
+  if (stagedChat) {
+    openDesk(n)
+    clearChatDraft()
+    stagedChat = null
+    return
+  }
   commit(n, 'List added. Review the artwork in Proof.')
   navigate('order')
 }
@@ -10373,6 +11055,13 @@ function assignmentRows(mirror) {
       'size',
       'area',
       'placement note',
+      'garment panel and offsets',
+      'panel',
+      'measured width mm',
+      'measured height mm',
+      'print left within panel mm',
+      'print top within panel mm',
+      'reference seam',
       'design',
       'print width mm',
       'print height mm',
@@ -10398,6 +11087,13 @@ function assignmentRows(mirror) {
         r.size,
         area.position,
         area.note,
+        placementText(r, area),
+        faceOf(area),
+        r.panels?.[faceOf(area)]?.w ?? '',
+        r.panels?.[faceOf(area)]?.h ?? '',
+        area.pose?.x ?? '',
+        area.pose?.y ?? '',
+        r.panels?.[faceOf(area)]?.ref || '',
         p.sku,
         line(p.sku).w,
         line(p.sku).h,
@@ -10704,7 +11400,7 @@ async function savePDF(kind) {
   } else {
     const map = work ? matchedPrints() : []
     for (const r of t.rows) {
-      const mockup = proof && /shirt|jersey|polo|hood|bag/i.test(r.style)
+      const mockup = proof
       await room(Math.min(1395, 110 + r.prints.length * 164 + (r.memo ? 90 : 0)))
       rect(68, y - 18, 1104, 62, '#eef0fa')
       draw(tag(r) + '    ' + identity(r), 86, y + 22, 27, 720, ink, 490)
@@ -10740,7 +11436,9 @@ async function savePDF(kind) {
         const roomWidth = mockup && firstArea ? 528 : 860
         draw(p.position + '   /   ' + p.sku, 300, y + 15, 27, 680, ink, roomWidth)
         draw(dim(a) + (work ? '   ·   ' + phases[r.stage] : ''), 300, y + 51, 23, 600, accent, 863)
-        if (p.note) draw(p.note, 300, y + 85, 22, 500, muted, roomWidth)
+        const placement = placementText(r, p)
+        if (placement) draw(placement, 300, y + 81, 19, 580, ink, roomWidth)
+        if (p.note) draw(p.note, 300, y + (placement ? 109 : 85), 20, 500, muted, roomWidth)
         firstArea = false
         if (work) {
           const c = map.find((x) => x.r === r && x.area === p).copy
@@ -10757,7 +11455,7 @@ async function savePDF(kind) {
               c.rot +
               '°',
             300,
-            y + 117,
+            y + (placement && p.note ? 136 : 117),
             21,
             520,
             muted,
@@ -10827,9 +11525,10 @@ let view = 'order',
   spotSerial = 0
 const pages = [
   ['order', 'Order', 'stack'],
-  ['proof', 'Proof & price', 'image'],
+  ['design', 'Design', 'pen'],
+  ['proof', 'Proof', 'image'],
   ['sheet', 'Sheet', 'layout'],
-  ['make', 'Production', 'checklist'],
+  ['make', 'Make', 'checklist'],
   ['delivery', 'Delivery', 'ok'],
 ]
 const value = (id) => $(id).value.trim()
@@ -10898,6 +11597,8 @@ function openDesk(next) {
   page = 1
   sel = 0
   zoom = 1
+  Object.assign(studio, { index: 0, face: 'Front', indexOnRow: 0 })
+  resetCamera()
   view = next.ticket ? 'order' : 'sheet'
   searchText = filterBy = ''
   commit(next, '', true, true)
@@ -11004,7 +11705,13 @@ function newOrder(edit = false) {
     edit ? 'Edit order details' : 'New order',
     (edit
       ? ''
-      : b('wf-filmOnly', 'Only selling printed film? Open transfer mode', 'layout', 'lite wide')) +
+      : fbtn(
+          'chat',
+          loadChatDraft()?.rawChat ? 'Resume chat draft' : 'Start from WhatsApp text',
+          'stack',
+          'primary wide',
+        ) +
+        b('wf-filmOnly', 'Only selling printed film? Open transfer mode', 'layout', 'lite wide')) +
       pair(
         tx('Customer or team', 'buyer', t.customer),
         tx('Phone / contact', 'phone', t.contact, 120),
@@ -11152,6 +11859,7 @@ function rowDialog(k, copy = false) {
         prints: (t.required.length ? t.required : ['Front']).map((pos) => printSpec(pos, '')),
       }
   spotSerial = 0
+  editedBlank = r
   modal(
     copy ? 'Duplicate garment' : k < 0 ? 'Add garments' : 'Edit ' + tag(r),
     pair(
@@ -11163,6 +11871,9 @@ function rowDialog(k, copy = false) {
         tx('Style', 'style', r.style, 48, 'list="styles"'),
         tx('Colour', 'color', r.color, 38, 'list="colors"'),
       ) +
+      '<details id="blankChoices"><summary>Browse garment shapes</summary>' +
+      styleGallery(r.style, true) +
+      '</details>' +
       pair(
         tx('Size', 'garmentSize', r.size, 24, 'list="sizes"'),
         rowIndex < 0
@@ -11193,7 +11904,10 @@ function rowDialog(k, copy = false) {
         job.order.filter((a) => !a.textMode).map((a) => a.sku),
       ) +
       options('sizes', ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL']) +
-      options('styles', ['T-shirt', 'Polo', 'Jersey', 'Hoodie', 'Sweatshirt', 'Tote bag']) +
+      options(
+        'styles',
+        garmentTypes.map((v) => v[0]),
+      ) +
       options('colors', [
         'Navy',
         'Black',
@@ -11235,6 +11949,13 @@ async function saveRow(el) {
       const id = node.dataset.key
       const token = textModes[$('kind' + id).selectedIndex]
       const p = printSpec(value('pos' + id), token || value('sku' + id), value('offset' + id))
+      const previous = editedBlank.prints[Number(id) - 1]
+      if (
+        previous?.pose &&
+        previous.position === p.position &&
+        styleKind(value('style')) === styleKind(editedBlank.style)
+      )
+        p.pose = structuredClone(previous.pose)
       if (isPersonal(p)) {
         p.ink = value('ink' + id)
         p.width = number('textW' + id)
@@ -11242,6 +11963,8 @@ async function saveRow(el) {
       return p
     }),
   }
+  if (editedBlank.panels && styleKind(editedBlank.style) === styleKind(r.style))
+    r.panels = structuredClone(editedBlank.panels)
   need(r.prints.length, 'Add at least one print area.')
   if (!hasMissing(r, t)) r.exception = false
   const areas = r.prints.filter(isPersonal)
@@ -11290,96 +12013,6 @@ async function saveRow(el) {
   commit(n, 'Garments saved · ' + t.rows.length + ' of ' + t.expected)
 }
 
-// These sketches distinguish print faces. Written dimensions and operator notes govern placement.
-function sketch(r, back = false, inline = false) {
-  const colors = {
-    navy: '#25385c',
-    cream: '#f6e6c4',
-    lilac: '#c9b4f8',
-    teal: '#147a78',
-    black: '#252736',
-    ivory: '#fff7e6',
-    white: '#fff',
-    green: '#4b855c',
-    red: '#b73144',
-    blue: '#546ed1',
-    pink: '#ffadcb',
-    maroon: '#913b51',
-    orange: '#fa8136',
-    yellow: '#ffce50',
-    grey: '#9698a3',
-    gray: '#9698a3',
-  }
-  const fabric =
-    colors[r.color.toLowerCase()] || (/^#[a-fA-F0-9]{6}$/.test(r.color) ? r.color : '#adb5c8')
-  const hoodie = /hood/i.test(r.style),
-    polo = /polo/i.test(r.style),
-    bag = /bag/i.test(r.style)
-  const silhouette = bag
-    ? 'M15 23H85L88 94H12Z'
-    : hoodie
-      ? 'M34 13L13 24L2 76L15 81L25 47L23 93H77L75 47L85 81L98 76L87 24L66 13Z'
-      : 'M34 10L10 21L1 41L19 50L25 39L23 92H77L75 39L81 50L99 41L90 21L66 10Q50 21 34 10Z'
-  let details = bag
-    ? '<path d="M33 23C33 -2 67 -2 67 23" fill="none" stroke="' + fabric + '" stroke-width="6"/>'
-    : hoodie
-      ? '<path d="M32 16Q28 1 50 2T68 16L50 27Z" fill="' +
-        fabric +
-        '" stroke="#07072d66"/><path d="M41 20V37M59 20V37" stroke="white"/>'
-      : polo && !back
-        ? '<path d="M34 9L50 18L66 9L61 26L50 18L39 26Z" fill="#fff8e9"/>'
-        : '<path d="M33 11 Q50 ' +
-          (back ? '25' : '36') +
-          ' 67 11" fill="none" stroke="#fff" stroke-width="3" opacity=".42"/>'
-  const placements = r.prints.filter((p) => /back|nape|hood/i.test(p.position) === back)
-  const layers = placements
-    .map((p) => {
-      const a = line(p.sku)
-      if (!a?.src) return ''
-      const side = /left/i.test(p.position) ? 1 : -1,
-        small = /chest|pocket|sleeve|hood|nape/i.test(p.position),
-        sleeve = /sleeve/i.test(p.position)
-      const x = sleeve ? 50 + side * 35 : /chest|pocket/i.test(p.position) ? 50 + side * 13 : 50
-      const y = /hood/i.test(p.position)
-        ? 13
-        : /nape/i.test(p.position)
-          ? 26
-          : /hem/i.test(p.position)
-            ? 82
-            : small
-              ? 34
-              : 47
-      const w = small ? 13 : Math.min(44, Math.max(18, a.w / 5))
-      return (
-        '<image x="' +
-        (x - w / 2) +
-        '" y="' +
-        (y - w / 2) +
-        '" width="' +
-        w +
-        '" height="' +
-        w +
-        '" href="' +
-        esc(inline && a.src.startsWith('data:') ? a.src : url(a)) +
-        '"/>'
-      )
-    })
-    .join('')
-  return (
-    '<svg ' +
-    (inline ? 'xmlns="http://www.w3.org/2000/svg" width="400" height="400" ' : '') +
-    'viewBox="0 0 100 100" class="shirt" aria-label="' +
-    (back ? 'Back' : 'Front') +
-    ' sketch"><path d="' +
-    silhouette +
-    '" stroke="#15173135" stroke-width="1.2" fill="' +
-    fabric +
-    '"/><path d="M26 38L29 88H71L74 38L67 81H33Z" fill="#101334" opacity=".1"/>' +
-    details +
-    layers +
-    '</svg>'
-  )
-}
 function showList() {
   const t = ticket(),
     can = editable(t),
@@ -11428,6 +12061,7 @@ function showList() {
               '</b> ' +
               esc(p.sku) +
               (view !== 'order' && a.src ? ' · ' + dim(a) : '') +
+              (placementText(r, p) ? '<small>' + esc(placementText(r, p)) + '</small>' : '') +
               (p.note ? '<small>' + esc(p.note) + '</small>' : '') +
               '</span></div>'
             )
@@ -11455,11 +12089,15 @@ function showList() {
             : '') +
           mini('detail', 'dots', 'Work card and reprint', i)
       return (
-        '<article class="piece"><div class="person"><button class="avatar" data-act="wf-detail" data-k="' +
+        '<article class="piece"><div class="person"><button class="avatar" data-act="' +
+        (view === 'make' ? 'wf-detail' : 'studio-open') +
+        '" data-k="' +
         i +
-        '" title="Item details">' +
+        '" title="' +
+        (view === 'make' ? 'Item details' : 'Design this garment') +
+        '">' +
         sketch(r) +
-        (view === 'proof' && r.prints.some((p) => /back|nape|hood/i.test(p.position))
+        (view === 'proof' && r.prints.some((p) => /back|hood/i.test(faceOf(p)))
           ? sketch(r, true)
           : '') +
         '</button>' +
@@ -11485,13 +12123,13 @@ function rosterPanel() {
         icon('stack', 42) +
         '<h2>What does each person need?</h2><p>Enter a single item, make identical copies or import a full list. You can add the actual artwork afterward.</p><div>' +
         fbtn('add', 'Add garments', 'plus', 'primary') +
-        fbtn('import', 'Excel or paste', 'grid') +
+        fbtn('import', 'Chat or Excel', 'grid') +
         '</div></div>',
     )
   const toolbar =
     view === 'order' && can
       ? '<div class="tools2">' +
-        fbtn('import', 'Excel or paste', 'grid') +
+        fbtn('import', 'Chat or Excel', 'grid') +
         fbtn('add', 'Add items', 'plus', 'primary') +
         '</div>'
       : view === 'make'
@@ -11654,10 +12292,13 @@ function nextStep() {
       g.actual + ' garments · ' + g.transfers + ' transfers',
       t.approval
         ? 'Proof r' + t.rev + ' approved. Follow the work queue.'
-        : 'All required areas accounted for. Review the designs and price.',
+        : 'Choose a garment to place its prints, then review the proof and price.',
       t.approval
         ? fbtn('make', 'Production', 'right', 'primary')
-        : fbtn('proof', 'Review proof', 'right', 'primary'),
+        : '<div class="tools2">' +
+            fbtn('design', 'Design garments', 'pen', 'primary') +
+            fbtn('proof', 'Review proof', 'right', 'line') +
+            '</div>',
       true,
     )
   }
@@ -11673,6 +12314,13 @@ function nextStep() {
         true,
       )
     const reason = proofBlock()
+    const conflict = t.rows.findIndex((r) => placementProblem(r))
+    if (conflict >= 0 && g.complete)
+      return callout(
+        'Check the print area',
+        reason,
+        studioButton('fixArea', 'Adjust placement', 'ruler', 'primary', conflict),
+      )
     const missing = job.order.findIndex((a) => !a.src)
     if (reason)
       return callout(
@@ -11717,6 +12365,19 @@ function nextStep() {
   }
   const due = balance(t).due,
     done = delivered(t)
+  if (done === t.expected && codPending(t) > 0)
+    return callout(
+      'Awaiting courier payout',
+      money(codPending(t)) +
+        ' assigned to delivered parcels. Check the merchant statement before recording the payout.',
+      fbtn(
+        'settle',
+        'Record COD payout',
+        'check',
+        'primary',
+        t.shipments.findIndex((s) => s.state === 'Delivered' && s.cod && !s.settled),
+      ),
+    )
   if (done === t.expected)
     return callout(
       'All items delivered',
@@ -11772,6 +12433,26 @@ function shipmentPanel() {
           '</p><small>' +
           esc(dateTime(s.updated || s.time) + ' · ' + s.receiver) +
           '</small><div class="tools2">' +
+          (s.cod
+            ? chip(
+                'COD ' +
+                  money(s.cod) +
+                  (s.settled
+                    ? ' · received'
+                    : s.state === 'Returned'
+                      ? ' · cancelled'
+                      : ' · pending'),
+              )
+            : '') +
+          (s.state !== 'Returned' && s.cod !== undefined && !s.settled && !t.closed
+            ? fbtn('changeCod', 'Adjust COD', 'pen', 'line', i)
+            : '') +
+          (s.state === 'Sent' && s.cod !== undefined
+            ? fbtn('courierText', 'Courier slip', 'file', 'line', i)
+            : '') +
+          (s.state === 'Delivered' && s.cod && !s.settled
+            ? fbtn('settle', 'Record COD payout', 'check', 'primary', i)
+            : '') +
           (s.state === 'Sent' ? fbtn('received', 'Confirm delivery', 'ok', 'lite', i) : '') +
           (s.state !== 'Returned' && !t.closed
             ? fbtn('return', 'Returned', 'undo', 'line', i)
@@ -11805,6 +12486,7 @@ function renderDesk() {
     $('desk').innerHTML = ''
     return
   }
+  if (view === 'design') return drawStudio()
   const title = {
     order: 'Order overview',
     proof: 'Customer proof',
@@ -11853,6 +12535,18 @@ function renderDesk() {
   $('desk').innerHTML =
     '<div class="shell">' +
     headline +
+    (view === 'order'
+      ? '<div class="chatStrip">' +
+        fbtn(
+          'chat',
+          loadChatDraft()?.rawChat
+            ? 'Resume chat draft · তালিকা'
+            : 'Chat order · মেসেজ থেকে অর্ডার',
+          'stack',
+          'wide lite',
+        ) +
+        '</div>'
+      : '') +
     nextStep() +
     '<div class="columns"><div class="pile">' +
     left +
@@ -11890,6 +12584,12 @@ function approvalDialog() {
       money(s.total) +
       '</p>' +
       positionReview(ticket()) +
+      (ticket().rows.some((r) => r.prints.some((p) => p.pose && !r.panels?.[faceOf(p)]))
+        ? note(
+            'Some offsets still use sample panel sizes. Check them on the blank before pressing.',
+            true,
+          )
+        : '') +
       (report.issues.length
         ? note(
             report.issues.length + ' artwork warning(s). Review Sheet → Checks before accepting.',
@@ -11948,7 +12648,11 @@ function payDialog() {
           ['Received', 'Refund'],
           s.due < 0 ? 'Refund' : 'Received',
         ),
-        field('Amount in BDT', 'amt', Math.abs(s.due) || ''),
+        chatField(
+          'Amount in BDT',
+          'amt',
+          (s.due < 0 ? -s.due : fmt(s.due - codPending(ticket()))) || '',
+        ),
       ) +
       selectField(
         'Method',
@@ -11964,9 +12668,17 @@ function payment() {
   const n = clone(),
     t = n.ticket,
     refund = value('direction') === 'Refund',
-    amount = number('amt'),
+    amount = chatNumber('amt'),
     ref = value('payRef'),
     method = value('payMethod')
+  need(
+    !['bKash', 'Nagad'].includes(method) || ref,
+    'Enter the transaction ID from the payment receipt.',
+  )
+  need(
+    refund || !codPending(t) || amount <= fmt(balance(t).due - codPending(t)),
+    'This amount is assigned to a courier. Settle the parcel under Delivery.',
+  )
   need(!t.closed && amount > 0, 'Enter a positive payment amount.')
   need(
     refund ? amount <= balance(t).paid : amount <= balance(t).due,
@@ -11976,7 +12688,10 @@ function payment() {
   )
   need(
     !ref ||
-      !t.payments.some((p) => p.ref === ref && p.method === method && !refund && p.amount > 0),
+      !t.payments.some(
+        (p) =>
+          comparable(p.ref) === comparable(ref) && p.method === method && p.amount < 0 === refund,
+      ),
     'That payment reference is already recorded.',
   )
   t.payments.push({ time: timestamp(), method, amount: refund ? -amount : amount, ref })
@@ -12044,7 +12759,7 @@ function detailDialog(i) {
         '</span><small>' +
         (a.src ? dim(a) : '') +
         ' ' +
-        esc(p.note) +
+        esc([placementText(r, p), p.note].filter(Boolean).join(' · ')) +
         '</small>' +
         (editable(t)
           ? b('edit', 'Edit design', 'image', 'line', 'data-k="' + job.order.indexOf(a) + '"')
@@ -12254,6 +12969,14 @@ function handoverDialog() {
       tx(t.method === 'Courier' ? 'Tracking number' : 'Handover reference', 'tracking', '', 120) +
       (t.method === 'Pickup' ? tx('Collected by', 'receiver', '', 120) : '') +
       pickItems(available) +
+      (t.method === 'Courier'
+        ? chatField('Collect for this parcel only · ৳', 'parcelCOD', 0) +
+          note(
+            'Available for COD ' +
+              money(Math.max(0, fmt(s.due - codPending(t)))) +
+              '. Enter zero for prepaid delivery. Record payout after delivery.',
+          )
+        : '') +
       (s.due > 0
         ? checkBox(
             'cod',
@@ -12279,7 +13002,7 @@ function dispatchItems() {
   need(t.method !== 'Pickup' || receiver, 'Enter who collected these garments.')
   need(t.method !== 'Courier' || ref, 'Enter the tracking number.')
   need(
-    !ref || !t.shipments.some((s) => s.ref === ref && s.state !== 'Returned'),
+    !ref || !t.shipments.some((s) => comparable(s.ref) === comparable(ref)),
     'This handover reference already exists.',
   )
   need(
@@ -12287,7 +13010,20 @@ function dispatchItems() {
     'Record payment or confirm the outstanding balance.',
   )
   const state = t.method === 'Pickup' ? 'Delivered' : 'Sent'
-  t.shipments.push({ ids, via, ref, receiver, time: timestamp(), state })
+  const cod = t.method === 'Courier' ? chatNumber('parcelCOD') : 0
+  need(
+    cod <= Math.max(0, fmt(balance(t).due - codPending(t))),
+    'Collection exceeds the unassigned balance. Check other parcels.',
+  )
+  t.shipments.push({
+    ids,
+    via,
+    ref,
+    receiver,
+    time: timestamp(),
+    state,
+    ...(t.method === 'Courier' ? { cod } : {}),
+  })
   record(t, state + ' · ' + ids.length + ' items · ' + via + ' ' + ref)
   commit(n, 'Handover saved', true)
 }
@@ -12329,6 +13065,25 @@ function logDelivery(i, returned) {
 async function workflowAction(action, k, el) {
   const a = action.slice(3),
     t = ticket()
+  if (
+    [
+      'chat',
+      'chatReview',
+      'clearChat',
+      'keepList',
+      'replaceList',
+      'bangla',
+      'settle',
+      'settled',
+      'courierText',
+      'changeCod',
+      'saveCod',
+    ].includes(a)
+  )
+    return chatAction(a, k)
+  if (a === 'team') return teamForm()
+  if (a === 'teamReview') return reviewTeam()
+  if (a === 'shareText') return customerShare()
   if (pages.some(([id]) => id === a)) return navigate(a)
   if (
     [
@@ -12346,7 +13101,10 @@ async function workflowAction(action, k, el) {
       'generate',
     ].includes(a)
   )
-    need(editable(t), 'This proof is locked. Use Revise to change the order.')
+    need(
+      (a === 'accept' && stagedChat) || editable(t),
+      'This proof is locked. Use Revise to change the order.',
+    )
   switch (a) {
     case 'demo':
       return replaceJob(exampleOrder(), 'Open sample order?')
@@ -12723,6 +13481,1963 @@ function shorterFilm() {
   )
 }
 
+// A captain can send names containing spaces. Read the number and size from
+// the end, and require explicit correction for any ambiguous line.
+function teamTable(raw, style, color, front, back) {
+  const rows = [intakeFields]
+  need(style && color && (front || back), 'Choose a style, colour and at least one print.')
+  raw.split(/\r?\n/).forEach((line, i) => {
+    if (!line.trim()) return
+    const row = line
+      .trim()
+      .replace(/[\u200e\u200f\u200b]/g, '')
+      .replace(/^(?:[0-9০-৯]{1,3}[.)]|[-•*])\s*/, '')
+      .replace(/\s*[-–—/]\s*(?=#?[0-9০-৯]{1,4}(?:\s|[-–—/]|$)|[a-z0-9০-৯]+$)/gi, ' ')
+    const parts = row.trim().split(/\s*[,|\t]\s*|\s+/)
+    const size = parts.pop().toUpperCase()
+    const number = (parts.pop() || '').replace(/^#/, '')
+    const name = parts.join(' ').trim()
+    need(
+      name &&
+        /\p{L}/u.test(name) &&
+        !/(?:^|\s)#?[0-9০-৯]+(?:\s|$)|[:=\[\]]/.test(name) &&
+        /^[0-9০-৯]{1,4}$/.test(number) &&
+        /^(?:[2-9]?X{1,4}[SL]|S|L|M|[0-9০-৯]{1,3}|FREE)$/.test(size),
+      'Line ' +
+        (i + 1) +
+        ' needs a name, number and size, for example Rafi Ahmed 07 XL. Use the table for custom fields.',
+    )
+    rows.push([name, number, size, style, color, '1', front, back])
+  })
+  need(rows.length > 1 && rows.length <= 501, 'Enter 1–500 lines.')
+  return rows
+}
+function teamForm() {
+  need(editable(ticket()), 'Reopen this order to add garments.')
+  const text = $('roster')?.value || ''
+  modal(
+    'Paste a team message',
+    '<p>One person per line. Keep the final two fields in number, size order. Each batch shares a style and colour.</p>' +
+      '<label>Name · number · size<textarea rows="5" id="teamChat" placeholder="Rafi Ahmed 07 XL&#10;সামি ০৯ M">' +
+      esc(text) +
+      '</textarea></label>' +
+      pair(
+        tx('Style and sleeve', 'teamStyle', 'Jersey', 48, 'list="teamStyles"'),
+        tx('Colour', 'teamColour', '', 38),
+      ) +
+      options(
+        'teamStyles',
+        garmentTypes.map((v) => v[0]),
+      ) +
+      tx('Front design · blank skips front', 'teamFront', '', 55, 'placeholder="e.g. Team crest"') +
+      selectField(
+        'Back print',
+        'teamBack',
+        ['Name + number', 'Name only', 'Number only', 'No back print'],
+        'Name + number',
+      ) +
+      note(
+        'Add another batch for different sleeves. Check text colour, spelling and numbers on the next screen. Each item stays editable.',
+      ) +
+      actions('Review team', 'wf-teamReview'),
+  )
+}
+function reviewTeam() {
+  const table = teamTable(
+    value('teamChat'),
+    value('teamStyle'),
+    value('teamColour'),
+    value('teamFront'),
+    ['{both}', '{name}', '{number}', ''][$('teamBack').selectedIndex],
+  )
+  stagedText = asTSV(table)
+  previewIntake(table)
+}
+function customerShare() {
+  need(nativeBridge?.shareText, 'Use Copy text on this device.')
+  nativeBridge.shareText($('copyArea').value)
+}
+// Treat shared messages as untrusted text. Nothing is ordered until the review is accepted.
+const latinDigits = (s) => String(s).replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x9e6))
+const comparable = (s) => latinDigits(s).trim().toLowerCase().replace(/\s+/g, ' ')
+function chatNumber(id) {
+  const s = latinDigits(value(id)).replace(/^৳\s*/, '')
+  need(
+    /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d\d)+,\d{3})(?:\.\d{1,2})?$/.test(s),
+    'Check the amount or quantity. Use numbers such as ১২৫০ or 1,250.',
+  )
+  return Number(s.replaceAll(',', ''))
+}
+const chatField = (label, id, v = '', max = 14) => tx(label, id, v, max, 'inputmode="decimal"')
+function bdPhone(s) {
+  const n = latinDigits(s)
+    .replace(/[\s()-]/g, '')
+    .replace(/^\+?88(?=01)/, '')
+  need(/^01[3-9]\d{8}$/.test(n), 'Check the Bangladesh mobile number, including the starting 0.')
+  return n
+}
+let draftChat,
+  stagedChat,
+  pendingChat = ''
+const draftKey = 'ct.chat.draft'
+const draftFields = [
+  'rawChat',
+  'chatBuyer',
+  'chatPhone',
+  'chatQty',
+  'chatStyle',
+  'chatColour',
+  'chatRate',
+  'chatFront',
+  'chatBack',
+  'chatHandover',
+  'chatAddress',
+  'chatShipping',
+  'chatDue',
+]
+function loadChatDraft() {
+  if (draftChat) return draftChat
+  try {
+    return JSON.parse(localStorage.getItem(draftKey) || 'null')
+  } catch {
+    return null
+  }
+}
+function clearChatDraft() {
+  draftChat = null
+  try {
+    localStorage.removeItem(draftKey)
+  } catch {}
+}
+function rememberChat() {
+  if (!$('rawChat') || !d.open) return
+  draftChat = Object.fromEntries(draftFields.map((key) => [key, $(key).value]))
+  try {
+    localStorage.setItem(draftKey, JSON.stringify(draftChat))
+  } catch {
+    $('chatStatus').textContent = 'Draft stays in memory only. Keep the message until saved.'
+  }
+  $('chatCount').textContent =
+    value('rawChat')
+      .split(/\r?\n/)
+      .filter((s) => s.trim()).length + ' lines'
+}
+function newChatOrder() {
+  const old = loadChatDraft() || {}
+  if (pendingChat && old.rawChat?.trim() && old.rawChat !== pendingChat) {
+    modal(
+      'Keep your unfinished list?',
+      note(
+        'There is already a saved chat draft. Keep it or replace only the list with the newly shared text.',
+      ) +
+        fbtn('keepList', 'Keep my draft', 'file', 'wide line') +
+        fbtn('replaceList', 'Replace list', 'stack', 'wide primary'),
+    )
+    return
+  }
+  modal(
+    'Chat order · মেসেজ থেকে অর্ডার',
+    '<p>Paste one person per line. Remove chat headers and comments. Keep the number before the size.</p>' +
+      '<label>নাম · নম্বর · সাইজ<textarea id="rawChat" maxlength="32000" rows="4" placeholder="1. Rafi Ahmed - 07 - XL&#10;২. সামি, ০৯, M"></textarea></label>' +
+      '<div class="between"><strong id="chatCount"></strong>' +
+      fbtn('clearChat', 'Discard draft', 'trash', 'plain') +
+      '</div>' +
+      pair(
+        tx('Customer · ক্রেতা', 'chatBuyer'),
+        tx('Mobile · ফোন', 'chatPhone', '', 24, 'inputmode="tel"'),
+      ) +
+      pair(chatField('Agreed count · মোট', 'chatQty'), chatField('Each · ৳', 'chatRate')) +
+      pair(
+        tx('Garment', 'chatStyle', 'Jersey', 48, 'list="chatStyles"'),
+        tx('Colour · রং', 'chatColour', '', 38),
+      ) +
+      options(
+        'chatStyles',
+        garmentTypes.map((v) => v[0]),
+      ) +
+      pair(
+        tx('Front logo · optional', 'chatFront', '', 55),
+        selectField('Back', 'chatBack', printTypes.slice(1).concat('No back print'), printTypes[1]),
+      ) +
+      pair(
+        selectField('Delivery', 'chatHandover', ['Pickup', 'Courier', 'Local delivery'], 'Pickup'),
+        chatField('Delivery fee · ৳', 'chatShipping', 0),
+      ) +
+      tx('Address · ঠিকানা', 'chatAddress', '', 240) +
+      field('Due date', 'chatDue', '', 'date') +
+      '<small id="chatStatus">Draft saved on this device until accepted or discarded. Keep a copy of the original message.</small>' +
+      note(
+        'Review spelling before printing. Back up a transfer-only sheet before starting a new job.',
+      ) +
+      actions('Review order', 'wf-chatReview'),
+  )
+  for (const key of draftFields) if (typeof old[key] === 'string') $(key).value = old[key]
+  if (pendingChat) {
+    $('rawChat').value = pendingChat
+    pendingChat = ''
+  }
+  rememberChat()
+}
+for (const type of ['input', 'change'])
+  d.addEventListener(type, (e) => {
+    if (draftFields.includes(e.target.id)) rememberChat()
+  })
+window.receiveList = () => {
+  if (!nativeBridge?.incomingList || pendingChat) return
+  pendingChat = nativeBridge.incomingList() || ''
+  if (!pendingChat) return
+  if (d.open || working) toast('List received. Finish this step, then choose Chat order.')
+  else newChatOrder()
+}
+function reviewChat() {
+  const method = value('chatHandover'),
+    phone = value('chatPhone'),
+    front = value('chatFront'),
+    back = ['{both}', '{name}', '{number}', ''][$('chatBack').selectedIndex]
+  const rows = teamTable(value('rawChat'), value('chatStyle'), value('chatColour'), front, back)
+  const n = blank(),
+    t = newTicket()
+  Object.assign(t, {
+    customer: value('chatBuyer'),
+    contact: phone ? bdPhone(phone) : '',
+    expected: chatNumber('chatQty'),
+    price: chatNumber('chatRate'),
+    shipping: chatNumber('chatShipping'),
+    deadline: value('chatDue'),
+    method,
+    address: value('chatAddress'),
+    required: [...(front ? ['Front'] : []), ...(back ? ['Back'] : [])],
+  })
+  need(
+    t.expected === rows.length - 1,
+    'Customer requested ' +
+      t.expected +
+      ' pieces. Found ' +
+      (rows.length - 1) +
+      ' names. Check the original list.',
+  )
+  need(t.price > 0, 'Enter the selling price per item.')
+  need(
+    method === 'Pickup' || (t.contact && t.address),
+    'Add a contact number and address for delivery.',
+  )
+  n.ticket = t
+  n.version = 2
+  n.name = t.customer.slice(0, 64)
+  validate(n)
+  previewIntake(rows, n)
+}
+function reviewHeader(n) {
+  const t = n.ticket
+  return (
+    '<div class="notice"><span>' +
+    esc([t.customer, t.contact, t.address].filter(Boolean).join(' · ')) +
+    '<br>' +
+    t.expected +
+    ' × ' +
+    money(t.price) +
+    ' + ' +
+    money(t.shipping) +
+    ' delivery = <b>' +
+    money(t.expected * t.price + t.shipping) +
+    '</b></span></div>'
+  )
+}
+function shopMessage(t) {
+  const b = balance(t)
+  return [
+    t.shop || job.name,
+    t.code + ' · সংশোধন ' + t.rev,
+    'পোশাক ' +
+      t.rows.length +
+      'টি · মোট ' +
+      money(b.total) +
+      ' · জমা ' +
+      money(b.paid) +
+      ' · ' +
+      (b.due < 0 ? 'ফেরত ' : 'বাকি ') +
+      money(Math.abs(b.due)),
+    ...t.shipments
+      .filter((s) => s.state !== 'Returned')
+      .map(
+        (s) =>
+          s.via +
+          ' · ' +
+          s.ref +
+          ' · ' +
+          s.ids.length +
+          'টি · ' +
+          (s.state === 'Delivered' ? 'পৌঁছেছে' : 'পাঠানো হয়েছে') +
+          (s.cod ? ' · ক্যাশ অন ডেলিভারি ' + money(s.cod) : ''),
+      ),
+    t.cancelled
+      ? 'অর্ডার বাতিল হয়েছে।'
+      : !t.approval
+        ? 'প্রুফে নাম, নম্বর, সাইজ, রং ও দাম মিলিয়ে অর্ডার নম্বরসহ অনুমোদন বা সংশোধন পাঠান।'
+        : delivered(t) === t.expected
+          ? 'অর্ডার পৌঁছেছে। ধন্যবাদ।'
+          : 'অর্ডার অনুমোদিত।',
+  ].join('\n')
+}
+const codPending = (t) =>
+  fmt(
+    t.shipments.reduce(
+      (sum, s) => sum + (s.state !== 'Returned' && !s.settled ? s.cod || 0 : 0),
+      0,
+    ),
+  )
+function courierText(t, s) {
+  return [
+    t.customer,
+    t.contact,
+    t.address,
+    t.code + ' · ' + s.ids.length + ' pcs',
+    s.via + ' · ' + s.ref,
+    'Collect ' + money(s.cod || 0) + ' for this parcel only',
+  ].join('\n')
+}
+function settleParcel(i) {
+  const n = clone(),
+    t = n.ticket,
+    s = t.shipments[i]
+  need(
+    !t.closed && s.state === 'Delivered' && s.cod && !s.settled && s.cod <= balance(t).due,
+    'Check parcel and outstanding balance.',
+  )
+  const ref = value('payoutRef')
+  need(ref, 'Enter the payout reference.')
+  const key = ref + ' / ' + s.ref
+  need(
+    key.length <= 80 && !t.payments.some((p) => comparable(p.ref) === comparable(key)),
+    'Use a distinct reference under 80 characters including tracking.',
+  )
+  t.payments.push({ time: timestamp(), method: 'Courier settlement', ref: key, amount: s.cod })
+  s.settled = true
+  record(t, 'COD received · ' + s.ref + ' · ' + money(s.cod))
+  commit(n, 'Courier payment recorded', true)
+}
+function chatAction(a, k) {
+  const t = ticket()
+  switch (a) {
+    case 'chat':
+      return newChatOrder()
+    case 'chatReview':
+      return reviewChat()
+    case 'clearChat':
+      clearChatDraft()
+      return closeDialog()
+    case 'keepList':
+      pendingChat = ''
+      return newChatOrder()
+    case 'replaceList':
+      draftChat = { ...loadChatDraft(), rawChat: '' }
+      return newChatOrder()
+    case 'bangla':
+      return copyDialog('ক্রেতার মেসেজ', shopMessage(t))
+    case 'courierText':
+      return copyDialog('Courier instructions', courierText(t, t.shipments[k]))
+    case 'changeCod': {
+      const s = t.shipments[k]
+      return modal(
+        'Adjust parcel collection',
+        note(
+          'Confirm this change with the courier first. This only updates your local record.',
+          true,
+        ) +
+          chatField('Confirmed collection · ৳', 'adjustedCod', s.cod) +
+          tx('Reason or courier confirmation', 'adjustReason', '', 100) +
+          fbtn('saveCod', 'Confirm adjustment', 'check', 'wide primary', k),
+      )
+    }
+    case 'saveCod': {
+      const n = clone(),
+        s = n.ticket.shipments[k],
+        cod = chatNumber('adjustedCod'),
+        why = value('adjustReason')
+      need(
+        why && !s.settled && s.state !== 'Returned' && !t.closed,
+        'Enter the courier confirmation for an unsettled parcel.',
+      )
+      record(n.ticket, 'COD ' + s.ref + ' · ' + money(s.cod) + ' → ' + money(cod) + ' · ' + why)
+      s.cod = cod
+      return commit(n, 'Collection adjusted', true)
+    }
+    case 'settle': {
+      const s = t.shipments[k]
+      return modal(
+        'Courier settlement',
+        infoRow(s.ref, money(s.cod)) +
+          note(
+            'Check the merchant statement first. Record the gross collection. Courier fees are separate.',
+          ) +
+          tx('Payout reference', 'payoutRef', '', 60) +
+          fbtn('settled', 'Confirm money received', 'check', 'wide primary', k),
+      )
+    }
+    case 'settled':
+      return settleParcel(k)
+  }
+}
+
+function clothColour(r) {
+  const colors = {
+    navy: '#25385c',
+    cream: '#f6e6c4',
+    lilac: '#c9b4f8',
+    teal: '#147a78',
+    black: '#252736',
+    ivory: '#fff7e6',
+    white: '#fff',
+    green: '#4b855c',
+    red: '#b73144',
+    blue: '#546ed1',
+    pink: '#ffadcb',
+    maroon: '#913b51',
+    orange: '#fa8136',
+    yellow: '#ffce50',
+    grey: '#9698a3',
+    gray: '#9698a3',
+  }
+  const fabric =
+    (Object.hasOwn(colors, r.color.toLowerCase()) ? colors[r.color.toLowerCase()] : null) ||
+    (/^#[a-fA-F0-9]{6}$/.test(r.color) ? r.color : '#adb5c8')
+  return fabric
+}
+
+// Dimensions are examples of a flat, usable print area. Each blank can override them.
+// The SVG frame stays separate from the measured millimetres sent to production.
+const garmentTypes = [
+  ['T-shirt', 'tee', /t[\s-]?shirt|tee|টি.?শার্ট/i],
+  ['Jersey', 'jersey', /jersey|জার্সি|football|cricket/i],
+  ['Polo', 'polo', /polo|পোলো/i],
+  ['Long sleeve', 'long', /long.?sleeve|full.?sleeve/i],
+  ['Formal shirt', 'shirt', /shirt|শার্ট/i],
+  ['Tank top', 'vest', /vest|sleeveless|tank|গেঞ্জি/i],
+  ['Hoodie', 'hood', /hood|হুডি/i],
+  ['Sweatshirt', 'sweat', /sweat|sweater|jumper/i],
+  ['Jacket', 'jacket', /jacket|blazer|windbreaker|coat|জ্যাকেট/i],
+  ['Panjabi', 'kurta', /panj?abi|punjabi|kurta|পাঞ্জাবি/i],
+  ['Kameez', 'tunic', /kameez|kurti|kamiz|কামিজ/i],
+  ['Dress', 'dress', /dress|frock|গাউন|ফ্রক/i],
+  ['Abaya', 'abaya', /abaya|burqa|borka|আবায়া/i],
+  ['Sari', 'sari', /saree|sari|শাড়ি|শাড়ি/i],
+  ['Trousers', 'pants', /trouser|pant|জগার|প্যান্ট/i],
+  ['Jeans', 'jeans', /jean|denim/i],
+  ['Joggers', 'jog', /jogger|track.?pant/i],
+  ['Leggings', 'tight', /legging|tight/i],
+  ['Shorts', 'shorts', /shorts|হাফপ্যান্ট/i],
+  ['Skirt', 'skirt', /skirt|lehenga/i],
+  ['Lungi', 'lungi', /lungi|লুঙ্গি/i],
+  ['Salwar', 'salwar', /salwar|shalwar|সালোয়ার/i],
+  ['Baby bodysuit', 'baby', /baby|bodysuit|onesie|romper/i],
+  ['Apron', 'apron', /apron|এপ্রোন/i],
+  ['Cap', 'cap', /cap|ক্যাপ/i],
+  ['Bucket hat', 'hat', /hat/i],
+  ['Scarf / hijab', 'scarf', /hijab|scarf|dupatta|orna|ওড়না|হিজাব/i],
+  ['Sock', 'sock', /sock|মোজা/i],
+  ['Tote bag', 'bag', /bag|tote|ব্যাগ/i],
+  ['Custom panel', 'flat', /.*/],
+]
+const styleKind = (s) => {
+  const key = s.trim().toLowerCase()
+  const exact = garmentTypes.find(([label]) => key === label.toLowerCase())
+  if (exact) return exact[1]
+  for (const k of [
+    'jog',
+    'shorts',
+    'sweat',
+    'vest',
+    'long',
+    'polo',
+    'jersey',
+    'hood',
+    'jacket',
+    'tee',
+  ]) {
+    if (garmentTypes.find((g) => g[1] === k)[2].test(key)) return k
+  }
+  return garmentTypes.find((g) => g[2].test(key))[1]
+}
+const longArms = ['long', 'shirt', 'hood', 'sweat', 'jacket', 'kurta', 'tunic', 'abaya']
+const shortArms = ['tee', 'jersey', 'polo', 'baby', 'dress']
+const divided = ['pants', 'jeans', 'jog', 'tight', 'shorts', 'salwar']
+const arms = ['Left sleeve', 'Right sleeve'],
+  legs = ['Left leg', 'Right leg'],
+  cuffs = ['Left cuff', 'Right cuff']
+const faces = [
+  'Front',
+  'Back',
+  ...arms,
+  ...cuffs,
+  ...legs,
+  'Hood',
+  'Left back leg',
+  'Right back leg',
+  'Custom',
+]
+function faceOf(p) {
+  if (p.pose) return p.pose.face
+  const s = p.position.toLowerCase()
+  const left = /left|বাম|^l[ .-]/.test(s)
+  if (/cuff/.test(s)) return cuffs[left ? 0 : 1]
+  if (/\barm\b|sleeve|হাতা/.test(s)) return arms[left ? 0 : 1]
+  if (/\bleg\b|thigh|calf|knee/.test(s))
+    return /back|calf/.test(s) ? faces[left ? 9 : 10] : legs[left ? 0 : 1]
+  if (/hood/.test(s)) return 'Hood'
+  if (/back|nape|rear|পিছ/.test(s)) return 'Back'
+  return /^custom/i.test(s) ? 'Custom' : 'Front'
+}
+function garmentFaces(r) {
+  const k = styleKind(r.style)
+  return [
+    ...new Set([
+      ...(divided.includes(k) ? [...legs, faces[9], faces[10]] : []),
+      'Front',
+      'Back',
+      ...(longArms.includes(k) || shortArms.includes(k) || k === 'flat' ? arms : []),
+      ...(longArms.includes(k) ? cuffs : []),
+      ...(k === 'hood' ? ['Hood'] : []),
+      ...r.prints.map(faceOf),
+      ...Object.keys(r.panels || {}),
+      'Custom',
+    ]),
+  ]
+}
+function panelOf(r, face) {
+  const k = styleKind(r.style)
+  const sample = arms.includes(face)
+    ? longArms.includes(k)
+      ? [135, 410]
+      : [140, 115]
+    : cuffs.includes(face)
+      ? [100, 45]
+      : /leg/.test(face)
+        ? k === 'shorts'
+          ? [140, 155]
+          : [135, 440]
+        : face === 'Hood'
+          ? [155, 105]
+          : face === 'Custom'
+            ? [300, 300]
+            : divided.includes(k)
+              ? [335, 135]
+              : {
+                  baby: [170, 175],
+                  cap: [115, 58],
+                  hat: [120, 60],
+                  sock: [65, 95],
+                  sari: [350, 560],
+                  scarf: [220, 510],
+                  bag: [270, 280],
+                  skirt: [300, 275],
+                  lungi: [360, 420],
+                  apron: [235, 320],
+                  flat: [300, 300],
+                  dress: [225, 230],
+                  abaya: [280, 520],
+                  kurta: [270, 480],
+                  tunic: [255, 430],
+                  hood: [320, face === 'Front' ? 250 : 410],
+                }[k] || [320, 420]
+  return r.panels?.[face] || { w: sample[0], h: sample[1] }
+}
+function validateGeometry(r) {
+  const mm = (v, min = 0) => Number.isFinite(v) && v >= min && v <= 3000 && v === fmt(v)
+  if (r.panels !== undefined) {
+    need(
+      r.panels && typeof r.panels === 'object' && !Array.isArray(r.panels),
+      'Invalid print panels.',
+    )
+    for (const [key, q] of Object.entries(r.panels))
+      need(
+        faces.includes(key) &&
+          q &&
+          mm(q.w, 10) &&
+          mm(q.h, 10) &&
+          (q.ref === undefined ||
+            (typeof q.ref === 'string' && q.ref.length <= 48 && !/[\x00-\x1f]/.test(q.ref))),
+        'Use a panel width and height of 10–3000 mm.',
+      )
+  }
+  for (const { pose } of r.prints)
+    if (pose !== undefined)
+      need(
+        pose && faces.includes(pose.face) && mm(pose.x) && mm(pose.y),
+        'Check the position on the garment.',
+      )
+}
+const limitMm = (v, cap) => fmt(Math.max(0, Math.min(v, cap)))
+function positionOn(p, a, q) {
+  const left = /left|বাম/i.test(p.position)
+  const chest = /chest|pocket/i.test(p.position)
+  const dx = chest ? (left ? 0.78 : 0.22) : 0.5
+  const dy = /hem/i.test(p.position)
+    ? 0.98
+    : /nape|name/i.test(p.position)
+      ? 0.04
+      : chest
+        ? 0.18
+        : /number/i.test(p.position)
+          ? 0.65
+          : 0.4
+  return {
+    x: p.pose?.x ?? limitMm(q.w * dx - a.w / 2, q.w - a.w),
+    y: p.pose?.y ?? limitMm((q.h - a.h) * dy, q.h - a.h),
+    w: a.w,
+    h: a.h,
+  }
+}
+const outOfBounds = (o, q) => o.x + o.w > q.w + 0.001 || o.y + o.h > q.h + 0.001
+function placementProblem(r, order = job.order, only = '') {
+  const others = []
+  for (const p of r.prints) {
+    const f = faceOf(p)
+    if (only && f !== only) continue
+    const q = panelOf(r, f),
+      a = order.find((a) => a.sku === p.sku)
+    if (!a) continue
+    const box = positionOn(p, a, q)
+    if (!p.pose && !r.panels?.[f] && !r.prints.some((v) => v.pose?.face === f)) continue
+    if (outOfBounds(box, q))
+      return p.position + ' exceeds the ' + f + ' panel. Resize or adjust the panel.'
+    const collision = others.find(
+      ({ o, face }) =>
+        f === face &&
+        o.x < box.x + box.w - 0.001 &&
+        o.y < box.y + box.h - 0.001 &&
+        box.x < o.x + o.w - 0.001 &&
+        box.y < o.y + o.h - 0.001,
+    )
+    if (collision) return p.position + ' overlaps ' + collision.name + '. Move the prints apart.'
+    others.push({ o: box, name: p.position, face: f })
+  }
+  return ''
+}
+function checkPlacements(t) {
+  for (const r of t.rows) {
+    const err = placementProblem(r)
+    if (err) return tag(r) + ' · ' + err
+  }
+  return ''
+}
+function placementText(r, p) {
+  const face = faceOf(p),
+    q = panelOf(r, face)
+  if (!p.pose && !r.panels?.[face]) return ''
+  const pos = positionOn(p, line(p.sku), q)
+  return (
+    face +
+    ' · ' +
+    (r.panels?.[face] ? '' : 'guide ') +
+    q.w +
+    '×' +
+    q.h +
+    ' mm · left ' +
+    pos.x +
+    ' · top ' +
+    pos.y +
+    ' mm' +
+    (q.ref ? ' · ' + q.ref : '')
+  )
+}
+function fitFrame(box, q) {
+  const [x, y, w, h] = box,
+    s = Math.min(w / q.w, h / q.h)
+  return { x: x + (w - q.w * s) / 2, y: y + (h - q.h * s) / 2, w: q.w * s, h: q.h * s, s }
+}
+// On the front, the wearer's left is the operator's right.
+function printFrame(r, f) {
+  const k = styleKind(r.style),
+    q = panelOf(r, f),
+    back = /back/i.test(f),
+    left = f.startsWith('Left')
+  const extended = longArms.includes(k),
+    longBody = ['kurta', 'tunic', 'abaya'].includes(k)
+  const right = left !== back
+  let box
+  if (arms.includes(f)) box = extended ? [left ? 81 : 6, 27, 13, 39] : [left ? 80 : 6, 23, 14, 14]
+  else if (cuffs.includes(f)) box = [left ? 84 : 4, 69, 12, 5]
+  else if (f === 'Hood') box = [39, 6, 22, 12]
+  else if (/leg/.test(f)) box = [right ? 53 : 30, 34, 17, k === 'shorts' ? 25 : 52]
+  else if (divided.includes(k)) box = [32, 14, 36, 16]
+  else
+    box =
+      {
+        bag: [23, 33, 54, 52],
+        apron: [32, 29, 36, 47],
+        cap: [24, 35, 52, 21],
+        hat: [25, 33, 50, 22],
+        sock: [43, 14, 22, 35],
+        scarf: [33, 10, 34, 76],
+        sari: [20, 9, 60, 79],
+        lungi: [24, 15, 52, 69],
+        skirt: [29, 26, 42, 50],
+        flat: [11, 11, 78, 78],
+        baby: [30, 26, 40, 39],
+        dress: [35, 19, 30, 27],
+        hood: [31, 25, 38, back ? 56 : 30],
+        vest: [33, 29, 34, 53],
+      }[k] || (longBody ? [34, 25, 32, 56] : [29, 24, 42, 59])
+  return fitFrame(box, q)
+}
+
+let clothSerial = 0
+function garmentSvg(r, back = false, panel = '', layers = '', inline = false) {
+  const fabric = clothColour(r),
+    k = styleKind(r.style),
+    uid = 'knit' + ++clothSerial
+  const long = longArms.includes(k),
+    deep = ['kurta', 'tunic', 'abaya'].includes(k)
+  const trim = (d, width = 0.62, color = '#fff', opacity = 0.45) =>
+    '<path d="' +
+    d +
+    '" stroke="' +
+    color +
+    '" stroke-opacity="' +
+    opacity +
+    '" stroke-width="' +
+    width +
+    '" fill="none" />'
+  const piece = (d, colour = fabric, alpha = 1) =>
+    '<path d="' + d + '" fill="' + colour + '" opacity="' + alpha + '"/>'
+  const edge = (d) => trim(d, 0.7, '#10132e', 0.32)
+  let outline,
+    detail = '',
+    behind = '',
+    fold = true
+  if (panel) {
+    const q = panelOf(r, panel),
+      frame = fitFrame([14, 14, 72, 72], q)
+    const l = frame.x - 4,
+      t = frame.y - 4,
+      b = frame.y + frame.h + 4,
+      e = 100 - l
+    if (arms.includes(panel)) {
+      outline =
+        'M' +
+        (l - 6) +
+        ' ' +
+        t +
+        'Q50 ' +
+        (t - 16) +
+        ' ' +
+        (e + 6) +
+        ' ' +
+        t +
+        ' L' +
+        e +
+        ' ' +
+        b +
+        'H' +
+        l +
+        'Z'
+      detail =
+        trim('M' + l + ' ' + (b - 4) + 'H' + e + 'M' + l + ' ' + (b - 3) + 'H' + e) +
+        edge('M' + l + ' ' + t + 'Q50 ' + (t - 12) + ' ' + e + ' ' + t)
+    } else if (panel === 'Hood') {
+      outline = 'M' + l + ' ' + b + 'V' + t + 'Q50 ' + (t - 18) + ' ' + e + ' ' + t + 'V' + b + 'Z'
+      detail = edge('M50 ' + (t - 9) + 'V' + b)
+    } else {
+      outline = 'M' + l + ' ' + t + 'H' + e + 'V' + b + 'H' + l + 'Z'
+      detail = trim(
+        'M' + (l + 2) + ' ' + (t + 2) + 'H' + (e - 2) + 'V' + (b - 2) + 'H' + (l + 2) + 'Z',
+      )
+    }
+  } else if (divided.includes(k)) {
+    const short = k === 'shorts',
+      tight = k === 'tight',
+      jog = k === 'jog',
+      wide = k === 'salwar',
+      bottom = short ? 65 : 94
+    const l = short ? 16 : tight ? 32 : jog ? 27 : wide ? 17 : 23,
+      e = 100 - l,
+      inside = short ? 46 : 43
+    outline =
+      'M26 6H74Q78 16 78 27L' +
+      e +
+      ' ' +
+      bottom +
+      'H' +
+      (100 - inside) +
+      'L50 38L' +
+      inside +
+      ' ' +
+      bottom +
+      'H' +
+      l +
+      'L22 27Q22 16 26 6Z'
+    detail =
+      trim(
+        'M25 12H75M' +
+          l +
+          ' ' +
+          (bottom - 3) +
+          'H' +
+          inside +
+          'M' +
+          (100 - inside) +
+          ' ' +
+          (bottom - 3) +
+          'H' +
+          e,
+      ) + edge('M25 11H75M50 11V36')
+    if (!back)
+      detail +=
+        edge('M24 25Q32 23 34 12M76 25Q68 23 66 12') +
+        (jog || short || wide ? trim('M48 10L44 22M52 10L55 20', 1.3) : trim('M53 12V26L50 29'))
+    else detail += trim('M29 16H43V26L36 29L29 26ZM57 16H71V26L64 29L57 26Z')
+    if (k === 'jeans') detail += trim('M29 7V12M71 7V12M47 7V12M54 7V12', 1.7, '#fed28b')
+    if (jog) detail += piece('M27 88H43V94H27ZM57 88H73V94H57Z', '#11162e', 0.3)
+  } else if (k === 'cap' || k === 'hat') {
+    fold = false
+    outline =
+      k === 'cap'
+        ? 'M14 57Q13 20 50 20Q87 20 86 57Q50 48 14 57Z'
+        : 'M21 56L27 24Q50 19 73 24L79 56L95 73Q50 83 5 73Z'
+    detail = edge('M20 56Q50 49 80 56M50 21Q25 25 24 54M50 21Q75 25 76 54')
+    if (k === 'cap')
+      detail +=
+        (back
+          ? piece('M37 54Q50 31 63 54Z', '#eeeefa')
+          : piece('M14 57Q50 48 86 57L95 72Q92 76 80 73Q50 63 20 73Q8 76 5 72Z') +
+            trim('M9 70Q50 56 91 70')) +
+        '<circle cx="50" cy="20" r="2" fill="' +
+        fabric +
+        '"/>'
+    else detail += trim('M8 71Q50 79 92 71M11 68Q50 76 89 68')
+  } else if (['flat', 'sari', 'scarf', 'skirt', 'lungi'].includes(k)) {
+    const l = k === 'scarf' ? 29 : k === 'sari' ? 17 : k === 'lungi' ? 20 : k === 'skirt' ? 30 : 7
+    outline =
+      k === 'skirt'
+        ? 'M30 12H70Q74 48 91 83Q50 96 9 83Q26 48 30 12Z'
+        : 'M' + l + ' 6H' + (100 - l) + 'V92H' + l + 'Z'
+    detail =
+      k === 'skirt'
+        ? trim('M29 20H71M12 80Q50 92 88 80') + edge('M40 21L33 85M60 21L67 85')
+        : trim('M' + l + ' 11H' + (100 - l) + 'M' + l + ' 88H' + (100 - l)) +
+          (k === 'sari'
+            ? trim('M22 6V92M78 6V92M17 77H83', 2.5, '#ffd482') + trim('M17 80H83', 0.85, '#ffdf99')
+            : '')
+    if (k === 'scarf')
+      for (let x = 30; x < 71; x += 3) detail += trim('M' + x + ' 92v4', 1.6, fabric, 0.9)
+  } else if (k === 'sock') {
+    outline = 'M38 6H70L68 63Q76 75 66 82L29 95C14 98 10 85 20 78L39 63Z'
+    detail = trim('M38 13H70M38 16H70M20 78Q30 81 29 94M68 62Q53 67 66 82', 1.5)
+  } else if (k === 'bag' || k === 'apron') {
+    const bag = k === 'bag'
+    behind = trim(
+      bag
+        ? 'M34 32V20C34 -1 66 -1 66 20V32'
+        : 'M37 27V17C37 -1 63 -1 63 17V27M27 44Q8 45 9 75M73 44Q92 45 91 75',
+      4,
+      fabric,
+      1,
+    )
+    outline = bag ? 'M17 26H83L85 93H15Z' : 'M32 22H68Q68 43 82 43L84 94H16L18 43Q32 43 32 22Z'
+    detail =
+      trim(bag ? 'M17 31H83M16 89H84' : 'M32 25H68M17 91H83') +
+      (!bag && !back ? edge('M32 61H68V79H32Z') : '')
+  } else {
+    const regular =
+      'M38 9Q50 14 62 9L85 18L98 40L80 49L74 38L76 92Q50 95 24 92L26 38L20 49L2 40L15 18Z'
+    outline = long
+      ? 'M38 9Q50 13 62 9L84 17L98 74L84 78L75 41L76 92H24L25 41L16 78L2 74L16 17Z'
+      : regular
+    if (deep)
+      outline =
+        'M40 6Q50 11 60 6L79 14L97 73L84 76L70 34L' +
+        (k === 'abaya' ? '82 94Q50 99 18 94' : '73 94H27') +
+        'L30 34L16 76L3 73L21 14Z'
+    if (k === 'vest') outline = 'M32 8L40 6Q50 32 60 6L68 8Q64 33 77 37L78 93H22L23 37Q36 33 32 8Z'
+    if (k === 'baby')
+      outline =
+        'M38 9Q50 14 62 9L85 18L98 40L80 49L74 38L75 70Q61 72 60 89H40Q39 72 25 70L26 38L20 49L2 40L15 18Z'
+    if (k === 'dress')
+      outline =
+        'M39 6Q50 18 61 6L82 15L96 36L80 43L70 32L68 45L89 88Q50 98 11 88L32 45L30 32L20 43L4 36L18 15Z'
+    if (k !== 'vest') {
+      detail = edge(
+        deep ? 'M21 14Q27 25 30 34M79 14Q73 25 70 34' : 'M15 18Q25 24 26 38M85 18Q75 24 74 38',
+      )
+      detail += trim(long ? 'M4 69L17 73M83 73L96 69' : 'M5 36L21 44M79 44L95 36', 1)
+    }
+    if (k === 'baby') detail += trim('M42 85H58M45 85v2M55 85v2', 1.6)
+    else if (k === 'dress') detail += trim('M32 44H68M13 85Q50 95 87 85', 1.4)
+    else if (deep) detail += trim('M28 90H72M30 79V93M70 79V93')
+    else detail += trim('M25 88Q50 90 75 88')
+    if (k === 'tunic') detail += trim('M40 8L50 22L60 8M29 84H71M30 81H70', 1.6, '#ffeecc', 0.7)
+    if (k === 'sweat')
+      detail += piece(
+        'M24 85H76V92H24ZM2 74L4 68L18 73L16 78ZM84 78L82 73L96 68L98 74Z',
+        '#15162a',
+        0.26,
+      )
+    if (k === 'jersey') {
+      detail +=
+        piece('M38 9L15 18L2 40L20 49L26 38ZM62 9L85 18L98 40L80 49L74 38Z', '#fafcff', 0.14) +
+        trim('M38 10L26 38M62 10L74 38M5 36L21 44M79 44L95 36', 1.6) +
+        trim('M7 33L22 41M78 41L93 33')
+    }
+    if (k === 'hood') {
+      detail +=
+        piece('M31 16Q27 1 50 2Q73 1 69 16L50 25Z') + edge('M31 16Q27 1 50 2Q73 1 69 16L50 25Z')
+      if (!back)
+        detail +=
+          piece('M34 14Q50 0 66 14L50 24Z', '#11142b', 0.5) +
+          trim('M42 21L40 36M58 21L60 36', 1) +
+          edge('M36 62H64L71 76V83H29V76Z')
+    } else if (!back && ['polo', 'shirt', 'jacket', 'kurta'].includes(k)) {
+      if (k === 'shirt' || k === 'jacket')
+        detail += edge('M50 17V92') + trim('M51 17V92', k === 'shirt' ? 0.6 : 1.8)
+      detail +=
+        piece('M37 8L50 15L63 8L62 22L50 16L38 22Z', '#f6fdff', 0.58) +
+        edge('M37 8L50 15L63 8L62 22L50 16L38 22Z')
+      if (k !== 'jacket')
+        for (let y = 21; y < (k === 'shirt' ? 88 : 36); y += 9)
+          detail += '<circle r=".9" cx="50" cy="' + y + '" fill="white"/>'
+    } else if (k !== 'vest' && k !== 'dress') {
+      const seam = back
+        ? 'M38 10Q50 15 62 10'
+        : k === 'jersey'
+          ? 'M38 10L50 20L62 10'
+          : 'M38 10Q50 28 62 10'
+      detail += piece(seam + 'Z', '#12132f', 0.44) + trim(seam, 2.4, '#fffffa', 0.56)
+    }
+  }
+  // Gallery tiles are small. Keep them free of offscreen clipping and gradient layers.
+  if (r.thumbnail)
+    return (
+      '<svg viewBox="0 0 100 100" class="shirt" aria-hidden="true">' +
+      behind +
+      piece(outline) +
+      detail +
+      edge(outline) +
+      '</svg>'
+    )
+  const shadow =
+    '<linearGradient id="' +
+    uid +
+    '"><stop stop-color="#10162a" stop-opacity=".27"/><stop offset=".19" stop-color="#fff" stop-opacity=".13"/><stop offset=".35" stop-color="#090f28" stop-opacity=".06"/><stop offset=".58" stop-color="white" stop-opacity=".06"/><stop offset=".81" stop-color="#0b1129" stop-opacity=".12"/><stop offset="1" stop-color="#0e122c" stop-opacity=".24"/></linearGradient>'
+  if (fold) detail += piece('M28 34L35 47L30 42L28 80ZM72 34L65 47L70 42L72 80Z', '#10182d', 0.1)
+  return (
+    '<svg ' +
+    (inline ? 'xmlns="http://www.w3.org/2000/svg" width="400" height="400" ' : '') +
+    'viewBox="0 0 100 100" class="shirt" role="img" aria-label="' +
+    esc(r.style) +
+    ' · ' +
+    (panel || (back ? 'Back' : 'Front')) +
+    '"><defs>' +
+    shadow +
+    '<clipPath id="clip' +
+    uid +
+    '"><path d="' +
+    outline +
+    '"/></clipPath></defs>' +
+    behind +
+    piece(outline) +
+    '<g clip-path="url(#clip' +
+    uid +
+    ')">' +
+    piece(outline, 'url(#' + uid + ')') +
+    detail +
+    '</g>' +
+    edge(outline) +
+    layers +
+    '</svg>'
+  )
+}
+function sketch(r, back = false, inline = false) {
+  const layers = r.prints
+    .map((p) => {
+      const f = faceOf(p)
+      if ((/back/i.test(f) || f === 'Hood') !== back || f === 'Custom') return ''
+      const a = line(p.sku)
+      if (!a?.src) return ''
+      const q = panelOf(r, f),
+        frame = printFrame(r, f),
+        o = positionOn(p, a, q)
+      const s = Math.min(frame.s, frame.w / a.w, frame.h / a.h)
+      return (
+        '<image x="' +
+        (frame.x + limitMm(o.x * frame.s, frame.w - s * a.w)) +
+        '" y="' +
+        (frame.y + limitMm(o.y * frame.s, frame.h - s * a.h)) +
+        '" width="' +
+        s * a.w +
+        '" height="' +
+        s * a.h +
+        '" href="' +
+        esc(inline && a.src.startsWith('data:') ? a.src : url(a)) +
+        '"/>'
+      )
+    })
+    .join('')
+  return garmentSvg(r, back, '', layers, inline)
+}
+
+// The editor references a row and a print, never a second copy of the order.
+const studio = {
+  index: 0,
+  face: 'Front',
+  indexOnRow: 0,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  hand: false,
+  snap: true,
+  detail: false,
+}
+let gesture, editedBlank
+function resetCamera() {
+  Object.assign(studio, { zoom: 1, panX: 0, panY: 0, hand: false, detail: false })
+}
+function chooseGarment(index, keepFace = false) {
+  const r = ticket().rows[index]
+  if (!r) return
+  const first =
+    keepFace && garmentFaces(r).includes(studio.face) ? studio.face : faceOf(r.prints[0])
+  Object.assign(studio, {
+    index,
+    face: first,
+    indexOnRow: r.prints.findIndex((p) => faceOf(p) === first),
+  })
+  resetCamera()
+}
+function studioContext() {
+  const t = ticket()
+  if (!t.rows[studio.index]) chooseGarment(0)
+  const r = t.rows[studio.index]
+  if (!r) return {}
+  if (!garmentFaces(r).includes(studio.face)) chooseGarment(studio.index)
+  const f = studio.face,
+    q = panelOf(r, f),
+    list = r.prints.map((p, i) => ({ p, i })).filter(({ p }) => faceOf(p) === f)
+  if (!list.some((v) => v.i === studio.indexOnRow)) studio.indexOnRow = list[0]?.i ?? -1
+  const p = r.prints[studio.indexOnRow],
+    a = p && line(p.sku),
+    o = p && positionOn(p, a, q)
+  const flat = studio.detail || !['Front', 'Back'].includes(f)
+  const frame = flat ? fitFrame([14, 14, 72, 72], q) : printFrame(r, f)
+  return { t, r, f, q, p, a, o, list, flat, frame, can: editable(t) }
+}
+const scaleStyle = (o) =>
+  'left:' + o.x + '%;top:' + o.y + '%;width:' + o.w + '%;height:' + o.h + '%'
+const boxStyle = (o, q) =>
+  scaleStyle({
+    x: (o.x * 100) / q.w,
+    y: (o.y * 100) / q.h,
+    w: (o.w * 100) / q.w,
+    h: (o.h * 100) / q.h,
+  })
+const studioButton = (act, label, i = '', cl = 'line', k = 0, attrs = '') =>
+  b('studio-' + act, label, i, cl, 'data-k="' + k + '" ' + attrs)
+const studioIcon = (act, i, title, k = 0, on = false) =>
+  ib('studio-' + act, i, title, 'data-k="' + k + '" ' + (on ? 'aria-pressed="true"' : ''))
+function styleGallery(s, inForm = false) {
+  return (
+    '<div class="shapeGrid">' +
+    garmentTypes
+      .map(([label, k], i) =>
+        studioButton(
+          inForm ? 'pickForm' : 'pick',
+          garmentSvg({
+            thumbnail: true,
+            style: label,
+            color: styleKind(s) === k ? 'Teal' : 'Navy',
+          }) +
+            '<span>' +
+            label +
+            '</span>',
+          '',
+          k === styleKind(s) ? 'lite' : 'line',
+          i,
+        ),
+      )
+      .join('') +
+    '</div>'
+  )
+}
+function faceChoices(r, face) {
+  return (
+    '<div class="faceBar" id="faceBar">' +
+    garmentFaces(r)
+      .map((f) => {
+        const count = r.prints.filter((p) => faceOf(p) === f).length
+        return studioButton(
+          'face',
+          f + (count ? '<b>' + count + '</b>' : ''),
+          '',
+          face === f ? 'activeFace' : 'plain',
+          faces.indexOf(f),
+          'aria-pressed="' + (face === f) + '"',
+        )
+      })
+      .join('') +
+    '</div>'
+  )
+}
+function cameraStyle() {
+  return (
+    'transform:translate(' + studio.panX + 'px,' + studio.panY + 'px) scale(' + studio.zoom + ')'
+  )
+}
+function garmentStage(c) {
+  const { r, f, q, p, list, frame, flat, can } = c
+  const back = f === 'Back' || f === 'Hood' || f.includes('back')
+  const layers = list
+    .map(({ p: v, i }) => {
+      const a = line(v.sku),
+        o = positionOn(v, a, q),
+        chosen = p === v
+      return (
+        '<div class="transfer' +
+        (chosen ? ' chosen' : '') +
+        (outOfBounds(o, q) ? ' excess' : '') +
+        '" role="button" aria-label="' +
+        esc(v.position + ' · ' + a.sku) +
+        '" tabindex="0" data-layer="' +
+        i +
+        '" style="' +
+        boxStyle(o, q) +
+        '">' +
+        (a.src
+          ? '<img src="' + esc(url(a)) + '" alt="" draggable="false">'
+          : '<span>' + esc(v.sku) + '</span>') +
+        (chosen && can
+          ? '<i class="grip" title="Drag to resize">' + icon('size', 14) + '</i>'
+          : '') +
+        '</div>'
+      )
+    })
+    .join('')
+  const guide = flat
+    ? garmentSvg(r, back, f)
+    : sketch({ ...r, prints: r.prints.filter((v) => faceOf(v) !== f) }, back)
+  const shortcuts = flat
+    ? ''
+    : garmentFaces(r)
+        .filter(
+          (v) => (!back && arms.includes(v)) || (/leg/.test(v) && v.includes('back') === back),
+        )
+        .map((v) =>
+          studioButton(
+            'face',
+            '',
+            '',
+            'partJump',
+            faces.indexOf(v),
+            'aria-label="Edit ' +
+              v +
+              '" title="' +
+              v +
+              '" style="' +
+              scaleStyle(printFrame(r, v)) +
+              '"',
+          ),
+        )
+        .join('')
+  return (
+    '<div class="artboard' +
+    (studio.hand ? ' panning' : '') +
+    '" id="artboard"><div class="camera" id="camera" style="' +
+    cameraStyle() +
+    '">' +
+    guide +
+    shortcuts +
+    '<div class="panelBox" id="panelBox" style="' +
+    scaleStyle(frame) +
+    '">' +
+    layers +
+    '</div></div>' +
+    (can
+      ? studioButton('blank', esc(r.style), 'down', 'plain boardLabel')
+      : '<div class="boardLabel">' + esc(r.style) + '</div>') +
+    (flat ? '<div class="miniBlank">' + sketch(r, back) + '</div>' : '') +
+    '<div class="canvasTools">' +
+    studioIcon('zoom', 'minus', 'Zoom out', -1) +
+    studioButton('fit', Math.round(studio.zoom * 100) + '%', '', 'plain') +
+    studioIcon('zoom', 'plus', 'Zoom in', 1) +
+    studioIcon('hand', 'hand', 'Pan the workspace', 0, studio.hand) +
+    '</div>' +
+    (['Front', 'Back'].includes(f)
+      ? studioButton('detail', flat ? 'Garment' : 'Flat view', 'grid', 'plain flatSwitch')
+      : '') +
+    '<output id="liveSize"></output></div>'
+  )
+}
+function placementTools(c) {
+  const { r, f, q, p, o, a, can } = c
+  if (!p)
+    return (
+      '<div class="noLayer"><b>No prints on ' +
+      f.toLowerCase() +
+      '</b><p>Choose an image, reuse a logo or print a name and number.</p>' +
+      (can ? studioButton('add', 'Add print', 'plus', 'primary') : '') +
+      '</div>'
+    )
+  const issue =
+    placementProblem(r, job.order, f) ||
+    (outOfBounds(o, q)
+      ? 'This print is larger than the sample panel. Set the measured area or fit the print.'
+      : '')
+  const header =
+    '<div class="between"><div class="activePrint">' +
+    (a.src ? '<img src="' + esc(url(a)) + '" alt="">' : icon('image', 30)) +
+    '<div><b>' +
+    esc(p.position) +
+    '</b><small>' +
+    esc(p.sku) +
+    ' · ' +
+    dim(a) +
+    '</small></div></div>' +
+    (can ? studioIcon('remove', 'trash', 'Remove this print') : '') +
+    '</div>'
+  const warning = issue ? note(esc(issue), true) : ''
+  if (!can)
+    return (
+      header + warning + '<p>' + esc(placementText(r, p) || p.note || 'Automatic preview') + '</p>'
+    )
+  return (
+    header +
+    warning +
+    (!a.src
+      ? b('edit', 'Link image', 'image', 'primary', 'data-k="' + job.order.indexOf(a) + '"')
+      : '') +
+    '<div class="align">' +
+    studioButton('align', 'Left', '', 'line', 0) +
+    studioButton('align', 'Centre', '', 'line', 1) +
+    studioButton('align', 'Right', '', 'line', 2) +
+    studioButton('contain', 'Fit print', 'size', 'line') +
+    '</div>' +
+    '<div class="coords">' +
+    field('Width · mm', 'printW', o.w) +
+    field('Left · mm', 'printX', o.x) +
+    field('Top · mm', 'printY', o.y) +
+    studioButton('exact', 'Set', '', 'lite') +
+    '</div>' +
+    '<div class="between"><small>Height follows width</small>' +
+    checkBox('magnet', 'Snap to centre', studio.snap) +
+    '</div>' +
+    '<div class="toolRow">' +
+    studioButton('change', 'Print details', 'pen') +
+    studioButton('batch', 'Apply to team', 'duplicate', 'lite') +
+    '</div>' +
+    '<p>' +
+    esc(p.note || 'Offsets start at the top left of the dashed print area.') +
+    '</p>'
+  )
+}
+function drawStudio() {
+  const desk = $('desk'),
+    scroll = desk.scrollTop,
+    c = studioContext()
+  if (!c.r) {
+    desk.innerHTML = '<div class="shell">' + rosterPanel() + '</div>'
+    return
+  }
+  const { r, t, q, f, can, p, list } = c
+  const picker =
+    '<div class="chooseRow">' +
+    studioIcon('row', 'left', 'Previous garment', -1) +
+    '<select id="studioRow" aria-label="Select garment">' +
+    t.rows
+      .map(
+        (v, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (r === v ? 'selected' : '') +
+          '>' +
+          esc(tag(v) + ' · ' + identity(v) + ' · ' + v.size) +
+          '</option>',
+      )
+      .join('') +
+    '</select>' +
+    studioIcon('row', 'right', 'Next garment', 1) +
+    '</div>'
+  const top =
+    '<div class="studioTop"><h1>Design studio</h1>' +
+    picker +
+    '<div class="toolRow">' +
+    mini('undo', 'undo', 'Undo', 0) +
+    mini('redo', 'redo', 'Redo', 0) +
+    fbtn('proof', 'Review proof', 'right', 'primary') +
+    '</div></div>'
+  const tabs =
+    '<div class="toolRow layerRow"><div class="layerTabs">' +
+    list
+      .map(({ p: v, i }) =>
+        studioButton('layer', esc(v.position), '', p === v ? 'lite' : 'line', i),
+      )
+      .join('') +
+    '</div>' +
+    (can ? studioButton('add', 'Add print', 'plus', 'primary') : '') +
+    '</div>'
+  const blank =
+    '<section class="block blankSpecs"><div class="between"><div class="blankInfo">' +
+    sketch(r) +
+    '<div><strong>' +
+    esc(r.style) +
+    '</strong><small>' +
+    esc(r.color + ' · ' + r.size) +
+    '</small></div></div>' +
+    (can ? studioButton('blank', 'Change', 'stack', 'line') : '') +
+    '</div>' +
+    '<div class="between"><div><b>' +
+    esc(f) +
+    ' · ' +
+    dim(q) +
+    '</b><small>' +
+    (r.panels?.[f] ? esc(q.ref || 'Shop dimensions') : 'Sample area · measure before pressing') +
+    '</small></div>' +
+    (can ? studioButton('measure', 'Set area', 'ruler') : '') +
+    '</div></section>'
+  const lock = can
+    ? ''
+    : callout(
+        'Locked proof',
+        'Changes require a new revision.',
+        t.approval && !t.closed && !t.cancelled ? fbtn('reopen', 'Revise', 'pen') : '',
+      )
+  desk.innerHTML =
+    '<div class="studio">' +
+    top +
+    lock +
+    '<div class="studioGrid"><div class="canvasCol">' +
+    faceChoices(r, f) +
+    garmentStage(c) +
+    '<div class="boardHelp"><span>' +
+    (studio.hand
+      ? 'Drag to pan · tap the hand again to edit'
+      : can
+        ? 'Drag a print · pull the corner to resize'
+        : 'Select a print to inspect it') +
+    '</span><span>Left and right as worn</span></div></div><div class="controls">' +
+    tabs +
+    '<section class="block printTools">' +
+    placementTools(c) +
+    '</section>' +
+    blank +
+    (can ? fbtn('edit', 'Edit garment, sizes & names', 'pen', 'plain', studio.index) : '') +
+    '</div></div></div>'
+  desk.querySelector('[data-act="wf-undo"]').disabled = !undo.length
+  desk.querySelector('[data-act="wf-redo"]').disabled = !redo.length
+  const rail = $('faceBar'),
+    active = rail.querySelector('.activeFace')
+  rail.scrollLeft = active.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2
+  desk.scrollTop = scroll
+}
+function variantName(n, base) {
+  let i = 1,
+    s = base.slice(0, 55).trim()
+  while (n.order.some((a) => a.sku === s)) s = base.slice(0, 46).trim() + ' · ' + ++i
+  return s
+}
+// A change to a single print must never resize another person's transfer.
+function sizeForPrint(n, p, w, h) {
+  const art = n.order.find((a) => a.sku === p.sku)
+  if (art.w === w && art.h === h) return false
+  const match = n.order.find(
+    (a) =>
+      a.src &&
+      a.src === art.src &&
+      a.textMode === art.textMode &&
+      a.w === w &&
+      a.h === h &&
+      a.sku.startsWith(art.sku + ' '),
+  )
+  if (match) p.sku = match.sku
+  else if (demandFor(n.ticket).get(p.sku) === 1) {
+    art.w = w
+    art.h = h
+  } else {
+    p.sku = variantName(n, art.sku + ' ' + w + 'mm')
+    n.order.push({ ...art, sku: p.sku, w, h, qty: 1 })
+  }
+  return true
+}
+function scalePrint(o, width) {
+  const w = fmt(width),
+    h = fmt((o.h * w) / o.w)
+  need(
+    w >= 1 && h >= 1 && w <= 3000 && h <= 3000,
+    'Choose a print between 1 and 3000 mm on each side.',
+  )
+  return { w, h }
+}
+function applyPlacement(pos) {
+  const { can, f, q } = studioContext()
+  need(can, 'Revise the proof to move this print.')
+  need(
+    !outOfBounds(pos, q) && pos.x >= 0 && pos.y >= 0,
+    'Set a larger area or fit the print inside the dashed line.',
+  )
+  const n = clone(),
+    r = n.ticket.rows[studio.index],
+    p = r.prints[studio.indexOnRow]
+  p.pose = { face: f, x: fmt(pos.x), y: fmt(pos.y) }
+  if (sizeForPrint(n, p, pos.w, pos.h)) {
+    const row = ticket().rows[studio.index],
+      source = row.prints[studio.indexOnRow]
+    const copy = matchedPrints().find((m) => m.area === source)?.copy
+    if (copy) {
+      const next = n.items.find((m) => m.id === copy.id)
+      next.sku = p.sku
+      next.w = copy.rot % 180 ? pos.h : pos.w
+      next.h = copy.rot % 180 ? pos.w : pos.h
+      syncDemand(n)
+      validate(n)
+      if (!report.errors && Press.check(n).errors) rebuild(n)
+    } else rebuild(n)
+  }
+  commit(n)
+}
+function applyWidth(o, q, w) {
+  const size = scalePrint(o, w)
+  return { ...size, x: limitMm(o.x, q.w - size.w), y: limitMm(o.y, q.h - size.h) }
+}
+function teamPlacementDialog(c) {
+  const { r, p, o, f, t } = c
+  const candidates = t.rows
+    .map((v, i) => [
+      v,
+      i,
+      v.prints.find((vp) => vp.position.toLowerCase() === p.position.toLowerCase()),
+    ])
+    .filter(
+      ([v, i, match]) =>
+        v !== r &&
+        v.style.toLowerCase() === r.style.toLowerCase() &&
+        (match ? faceOf(match) === f : !c.a.textMode && c.a.src && v.prints.length < 12),
+    )
+  need(
+    candidates.length,
+    'No other ' + r.style + ' items have a matching ' + p.position + ' print yet.',
+  )
+  modal(
+    'Apply placement to team',
+    '<p>Copy offsets for <b>' +
+      esc(p.position) +
+      '</b> from ' +
+      esc(tag(r)) +
+      ' to the selected items. Matching prints keep their own artwork. Rows marked “Add” receive this logo as a new print. Check garment sizes before applying.</p>' +
+      infoRow('Left / top', o.x + ' / ' + o.y + ' mm') +
+      checkBox('sameWidth', 'Also match width to ' + o.w + ' mm') +
+      checkBox('batchAll', 'Select all matching items') +
+      '<div class="batchList">' +
+      candidates
+        .map(([v, i, match]) =>
+          checkBox(
+            'target' + i,
+            esc(
+              tag(v) +
+                ' · ' +
+                identity(v) +
+                ' · ' +
+                v.size +
+                ' · ' +
+                dim(panelOf(v, f)) +
+                (match ? '' : ' · Add ' + p.sku),
+            ),
+            !!match && v.size === r.size,
+          ),
+        )
+        .join('') +
+      '</div>' +
+      actions('Apply placement', 'studio-copy'),
+  )
+}
+function copyPlacement(c) {
+  const { r, f, p, o } = c,
+    n = clone()
+  let count = 0,
+    repack = false
+  for (const el of d.querySelectorAll('.batchList input:checked')) {
+    const v = n.ticket.rows[+el.id.slice(6)]
+    let a = v.prints.find(
+      (u) => u.position.toLowerCase() === p.position.toLowerCase() && faceOf(u) === f,
+    )
+    if (!a) {
+      a = structuredClone(p)
+      v.prints.push(a)
+      if (!hasMissing(v, n.ticket)) v.exception = false
+      repack = true
+    }
+    a.pose = { face: f, x: o.x, y: o.y }
+    if ($('sameWidth').checked) {
+      const size = scalePrint(line(a.sku), o.w)
+      if (sizeForPrint(n, a, size.w, size.h)) repack = true
+    }
+    const issue = placementProblem(v, n.order, f)
+    need(!issue, tag(v) + ' · ' + issue + ' No items changed.')
+    count++
+  }
+  need(count, 'Choose at least one item.')
+  if (repack) rebuild(n)
+  record(
+    n.ticket,
+    'Copied ' + p.position + ' placement from ' + tag(r) + ' to ' + count + ' item(s)',
+  )
+  commit(n, 'Applied to ' + count + ' more item(s)')
+}
+
+function freePosition(r, f) {
+  let name = f,
+    i = 1
+  while (r.prints.some((p) => p.position.toLowerCase() === name.toLowerCase())) name = f + ' ' + ++i
+  return name
+}
+function addPrintDialog(c) {
+  const { r, q, f } = c
+  need(r.prints.length < 12, 'This item has 12 print areas. Edit an existing area first.')
+  modal(
+    'Add print · ' + f,
+    tx('Position label', 'printLabel', freePosition(r, f), 38, 'list="labelIdeas"') +
+      options(
+        'labelIdeas',
+        f === 'Front'
+          ? ['Front', 'Left chest', 'Right chest', 'Pocket', 'Hem']
+          : f === 'Back'
+            ? ['Back', 'Back name', 'Back number', 'Nape']
+            : [f],
+      ) +
+      pair(
+        field('Max width · mm', 'newWidth', Math.min(165, q.w)),
+        field('Lettering colour', 'newInk', '#ffffff', 'color'),
+      ) +
+      '<div class="toolRow">' +
+      studioButton('upload', 'PNG or JPG', 'image', 'primary') +
+      studioButton('letters', 'Name / number', 'pen', 'lite') +
+      '</div>' +
+      '<p>' +
+      esc(identity(r)) +
+      ' · Images fit within the selected panel. Transparent edges are trimmed.</p>' +
+      '<div id="letterOptions" hidden>' +
+      selectField(
+        'Use order data',
+        'letterChoice',
+        printTypes.slice(1),
+        r.person && r.number ? printTypes[1] : r.person ? printTypes[2] : printTypes[3],
+      ) +
+      studioButton('renderText', 'Create lettering', 'check', 'primary') +
+      '</div>' +
+      '<h3>Reuse artwork</h3><div class="libraryGrid">' +
+      job.order
+        .map((a, k) =>
+          a.src && !a.textMode
+            ? studioButton(
+                'reuse',
+                '<img alt="" src="' +
+                  esc(url(a)) +
+                  '"><span>' +
+                  esc(a.sku) +
+                  '</span><small>' +
+                  dim(a) +
+                  '</small>',
+                '',
+                'line',
+                k,
+              )
+            : '',
+        )
+        .join('') +
+      '</div><p>Reuse keeps the original size if it fits.</p>',
+  )
+}
+function insertArt(c, data, existing = false) {
+  const { r, q, f } = c
+  need(
+    studioContext().r === r && d.open && $('printLabel'),
+    'The item has changed. Select that print again.',
+  )
+  const label = value('printLabel')
+  need(
+    label && !r.prints.some((v) => v.position.toLowerCase() === label.toLowerCase()),
+    'Use a different position label for each print.',
+  )
+  const n = clone(),
+    row = n.ticket.rows[studio.index]
+  const maxW = existing ? data.w : number('newWidth')
+  need(maxW >= 1 && maxW <= 3000, 'Use a width from 1 to 3000 mm.')
+  const aspect = existing ? data.h / data.w : data.ph / data.pw
+  const w = fmt(Math.min(q.w, maxW, q.h / aspect)),
+    h = fmt(Math.min(q.h, w * aspect))
+  const p = printSpec(label, data.sku)
+  row.prints.push(p)
+  if (existing) sizeForPrint(n, p, w, h)
+  else {
+    p.sku = variantName(n, data.sku)
+    n.order.push({ ...data, sku: p.sku, w, h, qty: 1 })
+  }
+  const o = positionOn(p, { w, h }, q)
+  p.pose = { face: f, x: o.x, y: o.y }
+  if (!hasMissing(row, n.ticket)) row.exception = false
+  rebuild(n)
+  studio.indexOnRow = row.prints.length - 1
+  commit(n, 'Print added · ' + w + ' × ' + h + ' mm')
+}
+async function studioAction(a, k, el) {
+  if (a === 'pickForm') {
+    $('style').value = garmentTypes[k][0]
+    $('blankChoices').open = false
+    return
+  }
+  if (a === 'open' || a === 'fixArea') {
+    chooseGarment(k)
+    if (a === 'fixArea') {
+      const v = ticket().rows[k]
+      studio.face = garmentFaces(v).find((f) => placementProblem(v, job.order, f)) || studio.face
+    }
+    return navigate('design')
+  }
+  const c = studioContext(),
+    { t, r, p, f, q, o, can } = c
+  if (!r) return
+  const refresh = () => drawStudio()
+  switch (a) {
+    case 'row':
+      chooseGarment((studio.index + k + t.rows.length) % t.rows.length, true)
+      return refresh()
+    case 'face':
+      studio.face = faces[k]
+      studio.indexOnRow = -1
+      resetCamera()
+      return refresh()
+    case 'layer':
+      studio.indexOnRow = k
+      return refresh()
+    case 'hand':
+      studio.hand = !studio.hand
+      return refresh()
+    case 'detail':
+      resetCameraDetail()
+      return refresh()
+    case 'zoom':
+      studio.zoom = Math.max(1, Math.min(4, studio.zoom + k * 0.5))
+      if (studio.zoom === 1) studio.panX = studio.panY = 0
+      return refresh()
+    case 'fit':
+      studio.zoom = 1
+      studio.panX = studio.panY = 0
+      studio.hand = false
+      return refresh()
+  }
+  need(can, 'Revise the proof to change this item.')
+  switch (a) {
+    case 'blank':
+      modal(
+        'Choose the garment',
+        '<p>Choose a shape for this item. Other items keep their own styles. Use Custom panel for any other garment. Measure the usable area after changing styles.</p>' +
+          pair(
+            tx('Style', 'blankStyle', r.style, 48),
+            tx('Colour or #hex', 'blankColour', r.color, 38, 'list="blankColors"'),
+          ) +
+          options('blankColors', [
+            'Navy',
+            'White',
+            'Black',
+            'Teal',
+            'Maroon',
+            'Ivory',
+            'Red',
+            'Lilac',
+            'Blue',
+            'Grey',
+            'Green',
+          ]) +
+          styleGallery(r.style) +
+          '<p>Changing the shape resets panel measurements and offsets. Position labels and artwork stay on this item.</p>' +
+          actions('Apply to ' + tag(r), 'studio-swap'),
+      )
+      d.classList.add('roomy')
+      d.querySelector('.actions').classList.add('keepVisible')
+      return
+    case 'pick':
+      $('blankStyle').value = garmentTypes[k][0]
+      d.querySelectorAll('.shapeGrid button').forEach(
+        (v) => (v.className = v === el ? 'lite' : 'line'),
+      )
+      return
+    case 'swap': {
+      const n = clone(),
+        v = n.ticket.rows[studio.index]
+      const label = value('blankStyle')
+      if (styleKind(label) !== styleKind(v.style)) {
+        delete v.panels
+        for (const part of v.prints) delete part.pose
+        studio.face = faceOf(v.prints[0])
+        resetCamera()
+      }
+      v.style = label
+      v.color = value('blankColour')
+      return commit(n, 'Updated ' + tag(v) + ' · check print areas')
+    }
+    case 'measure':
+      modal(
+        'Measure · ' + f,
+        '<p>Measure the usable flat rectangle, clear of seams, collars, pockets and zips. Centre it on the illustrated panel. Set an operator note for the exact reference seam.</p>' +
+          pair(field('Width · mm', 'areaW', q.w), field('Height · mm', 'areaH', q.h)) +
+          tx(
+            'Panel reference · optional',
+            'seam',
+            q.ref || '',
+            48,
+            'placeholder="e.g. top edge 60 mm below collar"',
+          ) +
+          checkBox(
+            'measureGroup',
+            'Also set this panel for other ' + esc(r.style) + ' items in size ' + esc(r.size),
+          ) +
+          note('Existing offsets stay in millimetres. Check fit after changing the area.') +
+          actions('Set area', 'studio-setArea'),
+      )
+      inchControl('areaW', 'areaH')
+      return
+    case 'setArea': {
+      const n = clone(),
+        v = n.ticket.rows[studio.index]
+      const matching = n.ticket.rows.filter(
+        (row) =>
+          row === v ||
+          ($('measureGroup').checked &&
+            row.style.toLowerCase() === v.style.toLowerCase() &&
+            row.size.toLowerCase() === v.size.toLowerCase()),
+      )
+      for (const row of matching) {
+        row.panels = {
+          ...row.panels,
+          [f]: { w: number('areaW'), h: number('areaH'), ref: value('seam') },
+        }
+      }
+      return commit(n, 'Measured area set on ' + matching.length + ' item(s)')
+    }
+    case 'add':
+      return addPrintDialog(c)
+    case 'reuse':
+      return insertArt(c, job.order[k], true)
+    case 'upload':
+      return pickFile('image/png,image/jpeg', (file) =>
+        busy(el, async () => {
+          const data = await readArt(file, true)
+          insertArt(c, {
+            ...data,
+            sku:
+              'Art ' +
+              (file.name
+                .replace(/\.[^.]+$/, '')
+                .replace(/[\x00-\x1f]/g, ' ')
+                .trim() || tag(r)),
+          })
+        }),
+      )
+    case 'letters':
+      $('letterOptions').hidden = false
+      return
+    case 'renderText':
+      return busy(el, async () => {
+        const token = textModes[$('letterChoice').selectedIndex + 1],
+          ink = value('newInk')
+        need(
+          (token === '{number}' || r.person) && (token === '{name}' || r.number),
+          'Edit the garment to add the requested name or number first.',
+        )
+        const data = await lettering(
+          token === '{number}' ? '' : r.person,
+          token === '{name}' ? '' : r.number,
+          number('newWidth'),
+          ink,
+        )
+        insertArt(c, { ...data, sku: 'Text ' + r.id + ' ' + f, textMode: token, ink })
+      })
+    case 'remove':
+      need(r.prints.length > 1, 'Add another print before removing the only one.')
+      return confirmAction(
+        'Remove ' + p.position + '?',
+        'This removes one transfer from ' + tag(r) + ' and rearranges the film.',
+        'Remove',
+        () => {
+          const n = clone(),
+            v = n.ticket.rows[studio.index]
+          v.prints.splice(studio.indexOnRow, 1)
+          v.exception = false
+          rebuild(n)
+          commit(n, 'Print removed')
+        },
+      )
+    case 'change':
+      return modal(
+        'Print details',
+        tx('Position label', 'areaName', p.position, 38) +
+          selectField('Move to panel', 'areaFace', garmentFaces(r, f), f) +
+          tx('Operator note, e.g. 70 mm below collar', 'operator', p.note, 120) +
+          actions('Save details', 'studio-saveDetails'),
+      )
+    case 'saveDetails': {
+      const n = clone(),
+        v = n.ticket.rows[studio.index],
+        part = v.prints[studio.indexOnRow]
+      part.position = value('areaName')
+      part.note = value('operator')
+      const next = value('areaFace')
+      if (f !== next && part.position === p.position) part.position = freePosition(v, next)
+      const pos = f === next ? o : positionOn({ position: part.position }, c.a, panelOf(v, next))
+      part.pose = { face: next, x: pos.x, y: pos.y }
+      v.exception = false
+      validate(n)
+      studio.face = next
+      resetCamera()
+      return commit(n)
+    }
+    case 'align':
+      return applyPlacement({ ...o, x: fmt(((q.w - o.w) * k) / 2) })
+    case 'exact':
+      return applyPlacement({
+        ...scalePrint(o, number('printW')),
+        x: number('printX'),
+        y: number('printY'),
+      })
+    case 'contain': {
+      const filmW = job.w - 2 * job.margin,
+        filmH = job.h - 2 * job.margin,
+        ratio = o.w / o.h
+      const limit = Math.max(
+        Math.min(filmW, filmH * ratio),
+        job.rotate ? Math.min(filmH, filmW * ratio) : 0,
+      )
+      const w = Math.min(q.w, q.h * ratio, limit),
+        size = scalePrint(o, Math.floor(w * 100) / 100)
+      return applyPlacement({ ...size, x: fmt((q.w - size.w) / 2), y: fmt((q.h - size.h) / 2) })
+    }
+    case 'batch':
+      return teamPlacementDialog(c)
+    case 'copy':
+      return copyPlacement(c)
+  }
+}
+function resetCameraDetail() {
+  const next = !studio.detail
+  resetCamera()
+  studio.detail = next
+}
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'studioRow') {
+    chooseGarment(+e.target.value, true)
+    drawStudio()
+  }
+  if (e.target.id === 'magnet') studio.snap = e.target.checked
+  if (e.target.id === 'batchAll')
+    for (const el of d.querySelectorAll('.batchList input')) el.checked = e.target.checked
+})
+function gripWidth(o, dx, dy) {
+  // Project the drag onto the diagonal while keeping the artwork aspect ratio.
+  return o.w + ((dx * o.w + dy * o.h) * o.w) / (o.w * o.w + o.h * o.h)
+}
+function studioDown(e) {
+  const board = e.target.closest('#artboard'),
+    layer = e.target.closest('[data-layer]')
+  if (gesture && !gesture.board.isConnected) gesture = null
+  if (!board || !e.isPrimary || e.button || e.target.closest('button') || gesture || working) return
+  if (!studio.hand && !layer) return
+  e.preventDefault()
+  board.setPointerCapture(e.pointerId)
+  const g = (gesture = {
+    board,
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    px: studio.panX,
+    py: studio.panY,
+    hand: studio.hand,
+    layer,
+    grip: !!e.target.closest('.grip'),
+  })
+  if (studio.hand) return
+  studio.indexOnRow = +layer.dataset.layer
+  const c = studioContext()
+  g.context = c
+  g.scale = $('panelBox').getBoundingClientRect().width / c.q.w
+  board.querySelector('.chosen')?.classList.remove('chosen')
+  layer.classList.add('chosen')
+}
+function studioMove(e) {
+  const g = gesture
+  if (!g || g.id !== e.pointerId || !g.board.isConnected) return
+  const dx = e.clientX - g.x,
+    dy = e.clientY - g.y
+  if (!g.pos && Math.hypot(dx, dy) < 3) return
+  if (g.hand) {
+    const clamp = (v, n) => Math.max(-n, Math.min(v, n))
+    studio.panX = clamp(g.px + dx, g.board.clientWidth * 0.45 * studio.zoom)
+    studio.panY = clamp(g.py + dy, g.board.clientHeight * 0.45 * studio.zoom)
+    $('camera').style.cssText = cameraStyle()
+    return
+  }
+  const { q, o, can } = g.context
+  if (!can) return
+  const mx = dx / g.scale,
+    my = dy / g.scale
+  const next = { ...o }
+  if (g.grip) {
+    const maxW = Math.min(q.w - o.x, ((q.h - o.y) * o.w) / o.h)
+    const minW = Math.max(1, o.w / o.h)
+    if (maxW < minW) return
+    const w = Math.max(minW, Math.min(maxW, gripWidth(o, mx, my)))
+    next.w = fmt(w)
+    next.h = fmt((w * o.h) / o.w)
+  } else {
+    const snap = (v, span) => (studio.snap && Math.abs(v - span / 2) * g.scale < 5 ? span / 2 : v)
+    next.x = limitMm(snap(o.x + mx, q.w - o.w), q.w - o.w)
+    next.y = limitMm(snap(o.y + my, q.h - o.h), q.h - o.h)
+  }
+  g.pos = next
+  g.layer.style.cssText = boxStyle(next, q)
+  $('liveSize').textContent = dim(next) + ' · left ' + next.x + ' · top ' + next.y
+  $('panelBox').classList.toggle('centred', Math.abs(q.w - next.w - 2 * next.x) < 0.02)
+}
+function studioUp(e) {
+  const g = gesture
+  if (!g || g.id !== e.pointerId) return
+  gesture = null
+  if (!g.board.isConnected || view !== 'design') return
+  if (g.hand) return
+  if (g.pos && e.type === 'pointerup' && studioContext().p === g.context.p) {
+    try {
+      return applyPlacement(g.pos)
+    } catch (err) {
+      fail(err)
+    }
+  }
+  drawStudio()
+}
+$('desk').addEventListener('pointerdown', studioDown)
+$('desk').addEventListener('pointermove', studioMove)
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  document.addEventListener(type, studioUp)
+function designKeys(e) {
+  if (!e.target.closest('#artboard') || gesture) return
+  if (e.target.dataset.layer && [' ', 'Enter'].includes(e.key)) {
+    e.preventDefault()
+    studio.indexOnRow = +e.target.dataset.layer
+    drawStudio()
+  } else if (e.key.startsWith('Arrow')) {
+    const { o, q, can } = studioContext(),
+      v = e.shiftKey ? 5 : 1
+    if (!can || !o) return
+    e.preventDefault()
+    const x = limitMm(
+      o.x + (e.key === 'ArrowRight' ? v : e.key === 'ArrowLeft' ? -v : 0),
+      q.w - o.w,
+    )
+    const y = limitMm(o.y + (e.key === 'ArrowDown' ? v : e.key === 'ArrowUp' ? -v : 0), q.h - o.h)
+    try {
+      applyPlacement({ ...o, x, y })
+    } catch (err) {
+      fail(err)
+    }
+  } else return
+  document.querySelector('.transfer.chosen')?.focus({ preventScroll: true })
+}
+
 const dim = (o) => o.w + ' × ' + o.h + ' mm'
 let job = location.search.includes('film') ? demo() : exampleOrder(),
   page = 1,
@@ -13080,6 +15795,7 @@ function changeCopy(action) {
       h: number('ph'),
       page: number('pp'),
     })
+    resizeTransfer(n, p)
     validate(n)
     page = p.page
   }
@@ -13296,6 +16012,7 @@ function showExport() {
 }
 // Pointer, keyboard and mobile controls share these commands.
 async function act(action, k, el) {
+  if (action.startsWith('studio-')) return studioAction(action.slice(7), k, el)
   if (action.startsWith('wf-')) return workflowAction(action, k, el)
   switch (action) {
     case 'order':
@@ -13422,6 +16139,12 @@ async function act(action, k, el) {
     case 'fixall':
       arrange(action === 'fixall')
       break
+    case 'panFilm': {
+      const on = $('stage').classList.toggle('panning')
+      $('panFilm').setAttribute('aria-pressed', String(on))
+      toast(on ? 'Drag to pan · zoom in for more space' : 'Drag a print to move it')
+      break
+    }
     case 'fit':
     case 'larger':
     case 'smaller': {
@@ -13568,7 +16291,48 @@ document.addEventListener('click', (e) => {
 d.addEventListener('cancel', (e) => {
   if (working) e.preventDefault()
 })
-$('sheet').addEventListener('pointerdown', (e) => {
+function resizeTransfer(n, p) {
+  const original = item(p.id)
+  if (p.w === original.w && p.h === original.h) return
+  const art = n.order.find((a) => a.sku === p.sku)
+  if (!art) return
+  const w = p.rot % 180 ? p.h : p.w,
+    h = p.rot % 180 ? p.w : p.h
+  if (art.w === w && art.h === h) return
+  if (n.ticket) {
+    need(editable(n.ticket), 'Revise the approved proof before resizing a print.')
+    const pick = matchedPrints().find((v) => v.copy?.id === p.id)
+    need(pick, 'Match the sheet to the garment list first.')
+    const row = n.ticket.rows.find((r) => r.id === pick.r.id)
+    const part = row.prints[pick.r.prints.indexOf(pick.area)]
+    sizeForPrint(n, part, w, h)
+    p.sku = part.sku
+    syncDemand(n)
+  } else if (art.qty === 1) {
+    art.w = w
+    art.h = h
+  } else {
+    art.qty--
+    p.sku = variantName(n, art.sku + ' ' + w + 'mm')
+    n.order.push({ ...art, sku: p.sku, qty: 1, w, h })
+  }
+}
+$('stage').addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || drag || !e.isPrimary || working || e.target.closest('button')) return
+  const stage = $('stage')
+  if (stage.classList.contains('panning')) {
+    e.preventDefault()
+    stage.setPointerCapture(e.pointerId)
+    drag = {
+      pan: true,
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      left: stage.scrollLeft,
+      top: stage.scrollTop,
+    }
+    return
+  }
   const el = e.target.closest('[data-id]')
   if (!el || e.button !== 0 || drag || !e.isPrimary) return
   e.preventDefault()
@@ -13576,17 +16340,40 @@ $('sheet').addEventListener('pointerdown', (e) => {
   sel = +el.dataset.id
   const p = item(sel),
     rect = $('sheet').getBoundingClientRect()
-  drag = { el, id: e.pointerId, p, x: e.clientX, y: e.clientY, scale: rect.width / job.w }
+  drag = {
+    el,
+    grip: !!e.target.closest('.sheetGrip'),
+    id: e.pointerId,
+    p,
+    x: e.clientX,
+    y: e.clientY,
+    scale: rect.width / job.w,
+  }
   document.querySelector('.art.selected')?.classList.remove('selected')
   el.classList.add('selected')
   selection()
 })
-$('sheet').addEventListener('pointermove', (e) => {
+$('stage').addEventListener('pointermove', (e) => {
   if (!drag || drag.id !== e.pointerId) return
   const g = drag,
     dx = e.clientX - g.x,
     dy = e.clientY - g.y
   if (Math.hypot(dx, dy) < 4 && !g.pos) return
+  if (g.pan) {
+    $('stage').scrollTo(g.left - dx, g.top - dy)
+    return
+  }
+  if (g.grip) {
+    const o = g.p,
+      cap = Math.min(job.w - o.x, ((job.h - o.y) * o.w) / o.h),
+      w = Math.min(cap, Math.max(1, o.w / o.h, gripWidth(o, dx / g.scale, dy / g.scale)))
+    if (w < 1) return
+    g.pos = { w: fmt(w), h: fmt((w * o.h) / o.w) }
+    g.el.style.width = (g.pos.w / job.w) * 100 + '%'
+    g.el.style.height = (g.pos.h / job.h) * 100 + '%'
+    $('selection').querySelector('span').textContent = dim(g.pos)
+    return
+  }
   const x = fmt(Math.max(0, Math.min(job.w - g.p.w, g.p.x + dx / g.scale)))
   const y = fmt(Math.max(0, Math.min(job.h - g.p.h, g.p.y + dy / g.scale)))
   g.pos = { x, y }
@@ -13598,20 +16385,38 @@ function endDrag(e) {
   if (!drag || drag.id !== e.pointerId) return
   const g = drag
   drag = null
+  if (g.pan) return
   if (e.type === 'pointerup' && g.pos) {
     const n = clone()
     Object.assign(
       n.items.find((q) => q.id === g.p.id),
       g.pos,
     )
-    commit(n)
+    try {
+      if (g.grip)
+        resizeTransfer(
+          n,
+          n.items.find((q) => q.id === g.p.id),
+        )
+      commit(n, g.grip ? 'Print size updated · review the checks' : '')
+    } catch (err) {
+      render()
+      fail(err)
+    }
   } else if (g.pos) render()
   else renderPanels()
 }
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'])
-  $('sheet').addEventListener(t, endDrag)
+  document.addEventListener(t, endDrag)
 document.addEventListener('keydown', (e) => {
-  if (d.open || drag || working) return
+  if (
+    d.open ||
+    drag ||
+    gesture ||
+    working ||
+    e.target.matches('input,select,textarea,[contenteditable]')
+  )
+    return
   const cmd = e.ctrlKey || e.metaKey
   if (cmd && e.key.toLowerCase() === 'z') {
     e.preventDefault()
@@ -13623,6 +16428,7 @@ document.addEventListener('keydown', (e) => {
     run('project')
     return
   }
+  if (view === 'design') return designKeys(e)
   if (e.target.dataset.id && ['Enter', ' '].includes(e.key)) {
     e.preventDefault()
     sel = +e.target.dataset.id
@@ -13644,13 +16450,13 @@ document.addEventListener('keydown', (e) => {
       v = e.shiftKey ? 5 : 1
     p.x = fmt(
       Math.min(
-        job.w,
+        Math.max(0, job.w - p.w),
         Math.max(0, p.x + (e.key === 'ArrowRight' ? v : e.key === 'ArrowLeft' ? -v : 0)),
       ),
     )
     p.y = fmt(
       Math.min(
-        job.h,
+        Math.max(0, job.h - p.h),
         Math.max(0, p.y + (e.key === 'ArrowDown' ? v : e.key === 'ArrowUp' ? -v : 0)),
       ),
     )
@@ -13680,10 +16486,11 @@ async function start() {
   } catch (e) {
     saveText('Use job files', 'alert')
   }
-  view = job.ticket ? 'order' : 'sheet'
+  view = job.ticket ? (location.search.includes('design') ? 'design' : 'order') : 'sheet'
   render()
   await ensureText().catch(fail)
   document.body.dataset.ready = 'true'
+  window.receiveList()
 }
 start()
 

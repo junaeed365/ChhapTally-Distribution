@@ -190,7 +190,7 @@ function panelOf(r, face) {
                 }[k] || [320, 420]
   return r.panels?.[face] || { w: sample[0], h: sample[1] }
 }
-const spinStyle = (r) => [...longArms, 'jersey', 'tee', 'polo'].includes(styleKind(r.style))
+const spinStyle = (r) => styleKind(r.style) !== 'flat'
 const motifs = ['Solid', 'Fade', 'Pinstripe', 'Hoops', 'Sash', 'Chevron', 'Side panels', 'Diamond']
 function finishNote(r) {
   const f = r.finish

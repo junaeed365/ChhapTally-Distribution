@@ -1,10 +1,7 @@
-# ChhapTally v1.0.0-rc.7 · Fabric design and team corrections
+# ChhapTally 1.0.0-rc.8 · The full wardrobe
 
-Open **Design → Colour & 3D → Colours & patterns**. Try the garment colour, sleeves, trim and hood lining. Choose a solid, fade, pinstripe, hoops, sash, chevron, side panels or diamond. Set strength from 5 to 100% and scale from 50 to 180%. Apply to a single item or others in the same style and original colour.
+All 29 clothing and accessory presets now have studio stills, rotation and editable colours and patterns. Custom flat panels keep their measured two-dimensional view. Depth is reconstructed from the outline, with separate front and back textures. This is a design preview. Verify actual fit, seam clearance and colour on the blank.
 
-- Seven studio styles include jerseys, T-shirts, polos, hoodies, long sleeves, sweatshirts and Panjabis. Eleven tops have an approximate 3D rotation. Other garments keep their flat previews.
-- Mirror graphics to the other sleeve, cuff or leg. Copy instead when a design has readable words. Apply one ink to a transparent graphic and keep other copies unchanged.
-- Save buyer cards, a team checklist in Bangla, a set of individual cards, a rotating GIF or video where supported. Android can open the system share sheet for a selected image or clip.
-- Compare a revised WhatsApp list with the saved order. Check ambiguous matches. Approve a new revision to restore unchanged work. Payments stay with the order. Check uploaded logos and names manually.
+Pick the garment in Design. Use Add print for PNG or JPEG artwork. Open Colour & 3D, adjust colours and patterns, then apply. Save an editable GLB for other 3D viewers. Import an original ChhapTally GLB to replace the selected draft garment's style and artwork. Preserve the original backup. Other editors may remove the recipe. Imported lettering is fixed artwork. Recheck names, print areas and numbers before approval.
 
-Back up jobs before upgrading. The APK has a preview signature. Windows x64 requires WebView2 and the EXE is unsigned. The studio simulates fabric. It does not create sewing patterns or sublimation files. Confirm colours, size and position on a physical blank. Customer approvals, payment verification and courier events are recorded by an operator.
+GLB files contain embedded source graphics. Keep these private and use the PNG or clip for buyers. Export a job backup before upgrading. Android uses a preview key and Windows is unsigned.

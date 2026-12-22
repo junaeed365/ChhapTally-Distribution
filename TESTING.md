@@ -1,3 +1,7 @@
+# Verification record · 1.0.0-rc.8
+
+Both browser engines rendered all 29 presets and reimported an exported GLB in tests/models.cjs. The studio revision suite passed. RC.8 native handset and Windows desktop field validation remain open.
+
 # Verification record · 1.0.0-rc.7 · 22 December 2026
 
 ## Current candidate

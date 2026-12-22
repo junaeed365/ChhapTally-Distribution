@@ -10,4 +10,4 @@ Before relying on this workflow, observe a seller, printer and packer completing
 
 ## Code provenance
 
-Local comparison of 24 Kotlin, Rust and JS files found zero exact shared 16-token or 32-token windows against maxrects-packer 2.7.3, potpack 2.1.0, Papa Parse 5.5.3, kotlin-csv-jvm 1.10.0 and changedpi 1.0.4. This limited comparison cannot establish originality or predict detector results. See scripts/similarity.py, licensing and PROVENANCE.md.
+Local comparison of 29 Kotlin, Rust and JS files found zero exact shared 16-token or 32-token windows against maxrects-packer 2.7.3, potpack 2.1.0, Papa Parse 5.5.3, kotlin-csv-jvm 1.10.0 and changedpi 1.0.4. This limited comparison cannot establish originality or predict detector results. See scripts/similarity.py, licensing and PROVENANCE.md.

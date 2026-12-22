@@ -23,14 +23,16 @@
     <main>
       <section class="hero">
         <div class="intro">
-          <div class="label"><i></i> CUSTOM GARMENT STUDIO &nbsp; / &nbsp; RC.6</div>
-          <h1>One order.<br />Many styles.<br /><em>Every print.</em></h1>
+          <div class="label"><i></i> CUSTOM GARMENT STUDIO &nbsp; / &nbsp; RC.7</div>
+          <h1>Design the kit.<br />Check the team.<br /><em>Deliver it.</em></h1>
           <p>
-            Share text from WhatsApp on Android or paste a team list. Track each parcel and its COD payout. Place artwork on sleeves, legs
-            and more. Check every transfer, payment and parcel from your phone.
+            Turn a WhatsApp list into personalised garments. Try colours, send a buyer preview, then
+            check late changes before you press. Track the order through delivery and payment in
+            taka.
           </p>
           <div class="cta">
-            <a class="button purple" href="studio.html?design">Try the design studio ↗</a
+            <a class="button purple" href="studio.html?design&colours"
+              >Try colours &amp; prints ↗</a
             ><a href="#downloads" class="button">Download ↓</a>
           </div>
           <small>No account required · Works offline after download</small>
@@ -38,7 +40,7 @@
         <div class="showcase">
           <div class="rail">
             <div><small>ORDER PREVIEW</small><strong>Dhaka Trail Club</strong></div>
-            <span>6 examples</span>
+            <span>7 studio styles</span>
           </div>
           <div class="product" id="product"></div>
           <div class="itembar" aria-live="polite">
@@ -50,8 +52,9 @@
             <button data-choice="1" aria-pressed="false"><i></i>Polo</button>
             <button data-choice="2" aria-pressed="false"><i></i>Hoodie</button>
             <button data-choice="3" aria-pressed="false"><i></i>Panjabi</button>
-            <button data-choice="4" aria-pressed="false"><i></i>Joggers</button>
-            <button data-choice="5" aria-pressed="false"><i></i>Dress</button>
+            <button data-choice="4" aria-pressed="false"><i></i>T-shirt</button>
+            <button data-choice="5" aria-pressed="false"><i></i>Long sleeve</button>
+            <button data-choice="6" aria-pressed="false"><i></i>Sweatshirt</button>
           </div>
         </div>
       </section>
@@ -72,8 +75,9 @@
             <b>02</b>
             <h3>Agree on the proof</h3>
             <p>
-              Measure a blank. Drag a logo or enter millimetres. Apply it to the team, set prices in
-              taka and share a proof with the buyer. Record the reply against that revision.
+              Pick fabric and trim colours, size the graphics and match the sleeves. Share a PNG,
+              rotating preview or team list. Compare corrections and record approval on the new
+              proof.
             </p>
             <a class="sample-link" href="Sample-Proof.pdf">See a customer proof ↗</a>
           </article>
@@ -81,8 +85,8 @@
             <b>03</b>
             <h3>Make and deliver</h3>
             <p>
-              Match transfers to garments, reprint a damaged piece and check each bag. Record
-              deposits, refunds, split parcels and collection before closing.
+              Keep progress for unchanged pieces after reapproval. Match prints to garments, check
+              each bag, record deposits, split courier parcels and reconcile COD payouts.
             </p>
             <a class="sample-link" href="android.png">See the Android app ↗</a>
           </article>
@@ -119,16 +123,16 @@
         <div class="label">03 &nbsp;/&nbsp; DOWNLOADS</div>
         <h2>Run it in your shop.</h2>
         <p>
-          Release candidate 1.0.0-rc.6 · Free for personal and internal business use under the
+          Release candidate 1.0.0-rc.7 · Free for personal and internal business use under the
           <a href="terms.txt">license</a>.
           <a href="QUICKSTART-BN.md" download lang="bn">বাংলা নির্দেশিকা ↓</a>
         </p>
         <div class="cards">
-          <a download href="files/ChhapTally-v1.0.0-rc.6.exe"
+          <a download href="files/ChhapTally-v1.0.0-rc.7.exe"
             ><b>Windows ↓</b><span>Rust · 64-bit EXE</span
             ><small>Unsigned preview · WebView2 required</small></a
           >
-          <a download href="files/ChhapTally-v1.0.0-rc.6.apk"
+          <a download href="files/ChhapTally-v1.0.0-rc.7.apk"
             ><b>Android ↓</b><span>Kotlin · APK</span
             ><small>Test signature · Android 8+ with current WebView</small></a
           >
@@ -141,8 +145,10 @@
           Verify files against <a href="files/SHA256SUMS">SHA-256 checksums</a>. Windows and Android
           store orders locally. Move orders with a job backup, and keep one active copy. Payments,
           customer replies and courier updates are recorded manually. Check a physical sample before
-          production. ChhapTally checks placement data and linked artwork. It cannot identify logos
-          in a flattened PDF or control your printer.
+          production. Seven styles have detailed studio mockups. Eleven tops support an approximate
+          rotating view. Fabric patterns describe the blank and stay off the transfer sheet. Video
+          format depends on the device. ChhapTally checks placement data and linked artwork. It
+          cannot identify logos in a flattened PDF or control your printer.
         </p>
       </section>
     </main>
@@ -151,7 +157,6 @@
       ><a href="mailto:junaeed365@gmail.com">junaeed365@gmail.com</a>
     </footer>
     <script src="art.js"></script>
-    <script src="garments.js"></script>
     <script src="showcase.js"></script>
     <script>
       const order = demo(),

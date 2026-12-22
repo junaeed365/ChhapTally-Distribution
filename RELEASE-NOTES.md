@@ -1,7 +1,10 @@
-# ChhapTally v1.0.0-rc.6 · Chat orders and parcel payments
+# ChhapTally v1.0.0-rc.7 · Fabric design and team corrections
 
-Select text in a messaging app and share it to ChhapTally on Android, or use Chat order to paste a roster. Review each name, number and size against the agreed count. Enter a price, delivery fee and contact details. The draft stays on this device until accepted or discarded.
+Open **Design → Colour & 3D → Colours & patterns**. Try the garment colour, sleeves, trim and hood lining. Choose a solid, fade, pinstripe, hoops, sash, chevron, side panels or diamond. Set strength from 5 to 100% and scale from 50 to 180%. Apply to a single item or others in the same style and original colour.
 
-Use Share text for a Bangla buyer message. Record verified bKash or Nagad transaction IDs. Allocate COD by parcel, copy a courier slip and track the payout separately from delivery. A returned parcel releases its uncollected amount.
+- Seven studio styles include jerseys, T-shirts, polos, hoodies, long sleeves, sweatshirts and Panjabis. Eleven tops have an approximate 3D rotation. Other garments keep their flat previews.
+- Mirror graphics to the other sleeve, cuff or leg. Copy instead when a design has readable words. Apply one ink to a transparent graphic and keep other copies unchanged.
+- Save buyer cards, a team checklist in Bangla, a set of individual cards, a rotating GIF or video where supported. Android can open the system share sheet for a selected image or clip.
+- Compare a revised WhatsApp list with the saved order. Check ambiguous matches. Approve a new revision to restore unchanged work. Payments stay with the order. Check uploaded logos and names manually.
 
-Export a private job backup before upgrading. Android uses a preview key. Windows x64 is unsigned and requires WebView2. Buyer replies, dispatch and payouts are manual. Check a physical sample before production.
+Back up jobs before upgrading. The APK has a preview signature. Windows x64 requires WebView2 and the EXE is unsigned. The studio simulates fabric. It does not create sewing patterns or sublimation files. Confirm colours, size and position on a physical blank. Customer approvals, payment verification and courier events are recorded by an operator.

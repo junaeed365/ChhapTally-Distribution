@@ -1,4 +1,4 @@
-function clothColour(r) {
+function clothColour(r, fallback = '#adb5c8') {
   const colors = {
     navy: '#25385c',
     cream: '#f6e6c4',
@@ -16,10 +16,40 @@ function clothColour(r) {
     yellow: '#ffce50',
     grey: '#9698a3',
     gray: '#9698a3',
+    'navy blue': '#25385c',
+    'royal blue': '#2346ac',
+    'sky blue': '#73c4ed',
+    sky: '#73c4ed',
+    olive: '#666d39',
+    'bottle green': '#175242',
+    ash: '#aeafb3',
+    charcoal: '#454650',
+    lavender: '#c6b8f2',
+    purple: '#743fb1',
+    gold: '#d29b32',
+    burgundy: '#712737',
+    mint: '#9fe9c6',
+    beige: '#deceb1',
+    brown: '#764c36',
+    'off white': '#fcf8eb',
+    'off-white': '#fcf8eb',
+    কালো: '#252736',
+    সাদা: '#ffffff',
+    নীল: '#546ed1',
+    নেভি: '#25385c',
+    'নেভি ব্লু': '#25385c',
+    আকাশি: '#73c4ed',
+    হলুদ: '#ffce50',
+    লাল: '#b73144',
+    মেরুন: '#913b51',
+    সবুজ: '#4b855c',
+    গোলাপি: '#ffadcb',
+    কমলা: '#fa8136',
+    ধূসর: '#9698a3',
   }
   const fabric =
     (Object.hasOwn(colors, r.color.toLowerCase()) ? colors[r.color.toLowerCase()] : null) ||
-    (/^#[a-fA-F0-9]{6}$/.test(r.color) ? r.color : '#adb5c8')
+    (/^#[a-fA-F0-9]{6}$/.test(r.color) ? r.color : fallback)
   return fabric
 }
 
@@ -29,7 +59,7 @@ const garmentTypes = [
   ['T-shirt', 'tee', /t[\s-]?shirt|tee|টি.?শার্ট/i],
   ['Jersey', 'jersey', /jersey|জার্সি|football|cricket/i],
   ['Polo', 'polo', /polo|পোলো/i],
-  ['Long sleeve', 'long', /long.?sleeve|full.?sleeve/i],
+  ['Long sleeve', 'long', /long.?sleeve|full.?sleeve|ফুল হাতা/i],
   ['Formal shirt', 'shirt', /shirt|শার্ট/i],
   ['Tank top', 'vest', /vest|sleeveless|tank|গেঞ্জি/i],
   ['Hoodie', 'hood', /hood|হুডি/i],
@@ -160,7 +190,60 @@ function panelOf(r, face) {
                 }[k] || [320, 420]
   return r.panels?.[face] || { w: sample[0], h: sample[1] }
 }
+const spinStyle = (r) => [...longArms, 'jersey', 'tee', 'polo'].includes(styleKind(r.style))
+const motifs = ['Solid', 'Fade', 'Pinstripe', 'Hoops', 'Sash', 'Chevron', 'Side panels', 'Diamond']
+function finishNote(r) {
+  const f = r.finish
+  if (!f) return ''
+  return (
+    'Sleeves ' +
+    f.sleeve +
+    ' · Trims ' +
+    f.rib +
+    (styleKind(r.style) === 'hood' ? ' · Hood lining ' + f.lining : '') +
+    (f.pattern
+      ? ' · Body ' +
+        f.pattern.style +
+        ' ' +
+        f.pattern.ink +
+        ' at ' +
+        f.pattern.strength +
+        '% · scale ' +
+        f.pattern.scale +
+        '%' +
+        (f.pattern.reverse ? ' · reversed' : '')
+      : '')
+  )
+}
 function validateGeometry(r) {
+  if (r.finish !== undefined)
+    need(
+      !!r.finish &&
+        typeof r.finish === 'object' &&
+        !Array.isArray(r.finish) &&
+        Object.keys(r.finish).length === (r.finish.pattern === undefined ? 3 : 4) &&
+        ['sleeve', 'rib', 'lining'].every(
+          (k) => typeof r.finish[k] === 'string' && /^#[0-9a-f]{6}$/i.test(r.finish[k]),
+        ),
+      'Check the three garment colours.',
+    )
+  const pattern = r.finish?.pattern
+  if (pattern !== undefined)
+    need(
+      !!pattern &&
+        hasPlate(r) &&
+        motifs.slice(1).includes(pattern.style) &&
+        typeof pattern.ink === 'string' &&
+        /^#[0-9a-f]{6}$/i.test(pattern.ink) &&
+        Number.isInteger(pattern.strength) &&
+        pattern.strength >= 5 &&
+        pattern.strength <= 100 &&
+        Number.isInteger(pattern.scale) &&
+        pattern.scale >= 50 &&
+        pattern.scale <= 180 &&
+        typeof pattern.reverse === 'boolean',
+      'Review body pattern, colour and slider limits.',
+    )
   const mm = (v, min = 0) => Number.isFinite(v) && v >= min && v <= 3000 && v === fmt(v)
   if (r.panels !== undefined) {
     need(
@@ -302,7 +385,13 @@ function printFrame(r, f) {
 
 let clothSerial = 0
 function garmentSvg(r, back = false, panel = '', layers = '', inline = false) {
-  const fabric = clothColour(r),
+  const fabric = !r.finish
+      ? clothColour(r)
+      : arms.includes(panel)
+        ? r.finish.sleeve
+        : cuffs.includes(panel)
+          ? r.finish.rib
+          : clothColour(r),
     k = styleKind(r.style),
     uid = 'knit' + ++clothSerial
   const long = longArms.includes(k),
@@ -474,8 +563,23 @@ function garmentSvg(r, back = false, panel = '', layers = '', inline = false) {
     if (k === 'dress')
       outline =
         'M39 6Q50 18 61 6L82 15L96 36L80 43L70 32L68 45L89 88Q50 98 11 88L32 45L30 32L20 43L4 36L18 15Z'
+    if (r.finish && spinStyle(r)) {
+      const s = deep
+        ? 'M40 5L30 34L25 80H0V5ZM60 5L70 34L75 80H100V5Z'
+        : long
+          ? 'M16 17Q25 23 25 41L20 80H0V5ZM84 17Q75 23 75 41L80 80H100V5Z'
+          : k === 'jersey'
+            ? 'M38 9L26 38L21 50H0V3ZM62 9L74 38L79 50H100V3Z'
+            : 'M15 18Q25 24 26 38L21 50H0V3ZM85 18Q75 24 74 38L79 50H100V3Z'
+      const rib = deep
+        ? 'M0 66L19 70V80H0ZM100 66L81 70V80H100ZM15 90H85V99H15Z'
+        : long
+          ? 'M0 68L20 72V80H0ZM100 68L80 72V80H100ZM22 87H78V99H22Z'
+          : 'M0 34L22 44V50H0ZM100 34L78 44V50H100ZM22 90H78V99H22Z'
+      detail += piece(s, r.finish.sleeve) + piece(rib, r.finish.rib)
+    }
     if (k !== 'vest') {
-      detail = edge(
+      detail += edge(
         deep ? 'M21 14Q27 25 30 34M79 14Q73 25 70 34' : 'M15 18Q25 24 26 38M85 18Q75 24 74 38',
       )
       detail += trim(long ? 'M4 69L17 73M83 73L96 69' : 'M5 36L21 44M79 44L95 36', 1)
@@ -502,7 +606,7 @@ function garmentSvg(r, back = false, panel = '', layers = '', inline = false) {
         piece('M31 16Q27 1 50 2Q73 1 69 16L50 25Z') + edge('M31 16Q27 1 50 2Q73 1 69 16L50 25Z')
       if (!back)
         detail +=
-          piece('M34 14Q50 0 66 14L50 24Z', '#11142b', 0.5) +
+          piece('M34 14Q50 0 66 14L50 24Z', r.finish?.lining || '#11142b', r.finish ? 1 : 0.5) +
           trim('M42 21L40 36M58 21L60 36', 1) +
           edge('M36 62H64L71 76V83H29V76Z')
     } else if (!back && ['polo', 'shirt', 'jacket', 'kurta'].includes(k)) {

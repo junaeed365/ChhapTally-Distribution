@@ -1,6 +1,14 @@
-# Verification record · 1.0.0-rc.5 · 21 December 2026
+# Verification record · 1.0.0-rc.7 · 22 December 2026
 
 ## Current candidate
+
+- Installed the RC.6 APK and upgraded it in place to RC.7. Confirmed version code 7 and launched the signed preview. The Android 14 emulator used 720 × 1440, two cores and about 2.4 GiB guest RAM.
+- On an instrumented build, shared test text through the Android intent, completed one three-piece order, collected ৳1,580 in test payments, opened the system share sheet for the buyer PNG and encoded GIF and WebM. No customer message or payment was sent.
+- Ran the studio and order suites using both engines. Verified personalised revisions with a ৳500 deposit. After approval, item stages changed from 1, 1, 1 to 0, 1, 0. Checked duplicate and conflicting lines, leading zeroes, Bangla numerals, undo, mirroring and isolated ink changes. Checked seven studio plates and accent pixels for every motif.
+- Checked PNG exports, a six-item ZIP, a 40-frame GIF and a 640 × 640 H.264 clip in Chromium. Verified a three-page A4 sample proof. The site passed narrow and desktop layouts. Tested the Windows executable under Wine with its intentionally invalid job and compared the extracted interface to the built one.
+- This does not establish physical print accuracy, buyer willingness to pay, native Windows UI performance or operation on all OEM phones. Run a trial on shop devices and verify on a real garment before accepting paid production.
+
+## Earlier verification · 1.0.0-rc.5 · 21 December 2026
 
 - Installed the previous APK on an Android 14 emulator, upgraded in place to version code 5 and checked the visible studio. Moved the sample logo by touch and resized it with the corner handle. Opened the garment gallery, closed it and changed to the left sleeve. An earlier rendering run crashed the emulator host on the gallery. The final build uses lighter thumbnails and fewer graphics effects. The same sequence then completed. The APK passed Android signature verification with the preview key.
 - Cross-compiled Windows x64. Under Wine the EXE accepted a valid two-garment job with three transfers and no issues. Its deliberately incorrect sample produced the expected exit status of 2. The UI extracted from the EXE matched the desktop build byte for byte. The APK’s embedded studio matched the Kotlin/JS build.

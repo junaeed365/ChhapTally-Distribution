@@ -99,3 +99,10 @@ Use **Saved jobs** in the job menu to save named, dated snapshots alongside the 
 Share plain text or paste one person per line. Use Name, Number, Size in that order. Remove timestamps, totals and side instructions. Mixed styles can use Excel. Drafts stay on this device until accepted or discarded. Confirm the list before creating a job. Never enter payment PINs.
 
 Enter a separate collection for each courier parcel. Zero means no collection. Match the courier slip and tracking reference to the merchant panel. Confirm any adjustment with the carrier first. Returns free the pending amount. Delivery alone does not settle the invoice. Verify the gross payout against the merchant statement before marking it received. Fees and partial remittances require separate reconciliation.
+
+## Buyer previews and revisions
+
+- Use Colour & 3D to adjust a sample. Use the labelled Front or Back view for a detailed still where available. Drag for the approximate shape. Fabric colours and motifs are blank specifications. Only the assigned artwork is included in DTF output.
+- Share a checklist only with the authorised team organiser. Names and shirt numbers are visible. Prices are optional on single cards and hidden on ZIP cards. Each page contains up to 12 people. Android grants access to a selected preview through the system chooser. Cached share files expire after 24 hours. Saving or sending to another app may leave copies beyond the shop's control.
+- For changes, compare lines in name, number, size order. Match ambiguous cases manually. A missing line never deletes a garment. Recheck uploaded graphics manually. Do not reuse a superseded sheet. Confirm the updated proof before resuming unchanged work. Active parcels must be returned before revision.
+- Keep a private job backup. Use the same or newer release for the whole shop. Older versions cannot interpret fabric instructions.

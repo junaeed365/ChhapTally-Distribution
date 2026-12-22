@@ -1,6 +1,6 @@
 # Release instructions
 
-Version 1.0.0-rc.6 uses Android version code 6, garment format 2 and film format 1. This is a test release. The Windows EXE is unsigned. The APK uses a preview signing key. The release is not an app store submission.
+Version 1.0.0-rc.7 uses Android version code 7, garment format 2 and film format 1. This is a test release. The Windows EXE is unsigned. The APK uses a preview signing key. The release is not an app store submission.
 
 Before public distribution sign the Windows binary with your own trusted code signing certificate. For Android set CHHAP_KEYSTORE, CHHAP_ALIAS, CHHAP_STORE_PASSWORD and CHHAP_KEY_PASSWORD through a private build environment. Back up the key privately. Without those settings the build generates a preview key. Installing an APK signed by a different key may require uninstalling an older copy. Export projects first.
 

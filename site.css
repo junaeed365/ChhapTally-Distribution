@@ -599,3 +599,36 @@ footer {
     display: none;
   }
 }
+
+.hero:first-child h1 {
+  font-size: clamp(45px, 5.25vw, 74px);
+  letter-spacing: -0.067em;
+  line-height: 1.07;
+}
+.showcase {
+  background: linear-gradient(140deg, #f7f8fc, #e3e7ef);
+  border-color: #dce1ea;
+}
+.product svg {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+#pickers button:nth-child(5) i {
+  background: #222432;
+}
+#pickers button:nth-child(6) i {
+  background: #913b51;
+}
+#pickers button:nth-child(7) i {
+  background: #303447;
+}
+#pickers button {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-height: 37px;
+}
+@media (max-width: 460px) {
+  .hero:first-child h1 {
+    font-size: clamp(34px, 10.6vw, 45px);
+  }
+}
